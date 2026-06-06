@@ -3,8 +3,17 @@ import type { Metadata } from "next"
 import { Analytics } from "@/components/analytics"
 import ClientLayout from "./client"
 import { Suspense } from "react"
+import { Mona_Sans as FontSans } from "next/font/google"
+import { cn } from "@/lib/utils"
+import "./globals.css"
+
+const fontSans = FontSans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://priti-rathore.dev"),
   title: "Priti Rathore | Full Stack Developer & ISRO Graduate Apprentice",
   description:
     "Portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO. Specializing in React.js, Node.js, MongoDB, and modern web technologies.",
@@ -41,15 +50,15 @@ export const metadata: Metadata = {
         url: "/favicon.png",
         width: 512,
         height: 512,
-        alt: "Nihal Maskey Logo",
+        alt: "Priti Rathore Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nihal Maskey | Senior Software Engineer",
+    title: "Priti Rathore | Full Stack Developer & ISRO Graduate Apprentice",
     description:
-      "Portfolio of Nihal Maskey, a Senior Software Engineer specializing in JavaScript, TypeScript, React.js, Node.js, Laravel, and AWS.",
+      "Portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO. Specializing in React.js, Node.js, MongoDB, and modern web technologies.",
     creator: "@maskeynihal",
     images: ["/favicon.png"],
   },
@@ -57,7 +66,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-    generator: 'v0.dev'
+  generator: "v0.dev",
 }
 
 export default function RootLayout({
@@ -66,14 +75,25 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
-      <Suspense>
-        <ClientLayout>{children}</ClientLayout>
-      </Suspense>
-      <Analytics />
-    </>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <style>{`
+          :root {
+            --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Monaco, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+          }
+
+          body {
+            font-family: var(--font-mono);
+          }
+        `}</style>
+      </head>
+      <body className={cn("min-h-screen bg-background font-mono antialiased", fontSans.variable)}>
+        <Suspense>
+          <ClientLayout>{children}</ClientLayout>
+        </Suspense>
+        <Analytics />
+      </body>
+    </html>
   )
 }
-
-
-import './globals.css'
