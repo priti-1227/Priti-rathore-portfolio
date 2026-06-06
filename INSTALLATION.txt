@@ -1,0 +1,259 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                 PRITI RATHORE PORTFOLIO - INSTALLATION GUIDE                 ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+STEP-BY-STEP SETUP (5 MINUTES)
+═══════════════════════════════════════════════════════════════════════════
+
+STEP 1: CHECK PREREQUISITES
+─────────────────────────────────────────────────────────────────────────────
+□ Node.js installed? (Download from https://nodejs.org/)
+  Type in terminal/cmd: node --version
+  
+□ VS Code installed? (Download from https://code.visualstudio.com/)
+  
+□ Have the ZIP file extracted? (Extract to a folder on your computer)
+
+
+STEP 2: OPEN PROJECT IN VS CODE
+─────────────────────────────────────────────────────────────────────────────
+METHOD A - Using Command:
+  1. Open terminal/command prompt
+  2. Type: cd path/to/priti-portfolio
+  3. Type: code .
+  4. VS Code opens your project
+
+METHOD B - Using VS Code Menu:
+  1. Open VS Code
+  2. Click: File → Open Folder
+  3. Navigate to priti-portfolio folder
+  4. Click: Select Folder
+
+
+STEP 3: INSTALL DEPENDENCIES (2 MINUTES)
+─────────────────────────────────────────────────────────────────────────────
+In VS Code Terminal (Ctrl + `):
+
+  pnpm install
+
+Alternative if you don't have pnpm:
+  
+  npm install
+
+
+STEP 4: START DEVELOPMENT SERVER (30 SECONDS)
+─────────────────────────────────────────────────────────────────────────────
+In VS Code Terminal:
+
+  pnpm dev
+
+You should see:
+  ✓ Ready in 2.3s
+  - Local: http://localhost:3000
+
+
+STEP 5: OPEN IN BROWSER
+─────────────────────────────────────────────────────────────────────────────
+1. Open your web browser (Chrome, Firefox, Safari, Edge)
+2. Go to: http://localhost:3000
+3. Your portfolio loads! 🎉
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+COMMON ISSUES & SOLUTIONS
+═══════════════════════════════════════════════════════════════════════════
+
+ISSUE: "Command not found: pnpm"
+SOLUTION: 
+  npm install -g pnpm
+  Then try again
+
+ISSUE: "Port 3000 already in use"
+SOLUTION:
+  Dev server automatically uses port 3001
+  Go to: http://localhost:3001
+
+ISSUE: "Module not found error"
+SOLUTION:
+  1. Delete "node_modules" folder
+  2. Delete "pnpm-lock.yaml" file
+  3. Run: pnpm install
+  4. Run: pnpm dev
+
+ISSUE: "npm ERR! code ERESOLVE"
+SOLUTION:
+  npm install --legacy-peer-deps
+
+ISSUE: "Cannot find module or its type declarations"
+SOLUTION:
+  1. Stop dev server (Ctrl + C)
+  2. Run: pnpm install
+  3. Run: pnpm dev
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+FILE STRUCTURE EXPLANATION
+═══════════════════════════════════════════════════════════════════════════
+
+priti-portfolio/
+│
+├── app/
+│   ├── layout.tsx         ← Main page layout
+│   ├── page.tsx           ← Home page content
+│   └── globals.css        ← Styles & animations
+│
+├── components/
+│   ├── hero.tsx           ← Your intro section
+│   ├── about.tsx          ← About & skills
+│   ├── experience.tsx     ← Work history
+│   ├── projects.tsx       ← Your projects
+│   ├── education.tsx      ← Education info
+│   ├── contact.tsx        ← Contact form
+│   ├── header.tsx         ← Top navigation
+│   ├── footer.tsx         ← Bottom section
+│   └── ui/                ← Reusable components
+│
+├── public/                ← Images & assets
+├── package.json          ← Project dependencies
+└── README.md             ← Documentation
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+WHAT TO EDIT TO CUSTOMIZE
+═══════════════════════════════════════════════════════════════════════════
+
+TO CHANGE THIS:                  EDIT THIS FILE:
+─────────────────────────────────────────────────────────────────────────
+Your name & intro            → components/hero.tsx
+About & background           → components/about.tsx
+Work experience              → components/experience.tsx
+Your projects                → components/projects.tsx
+Education details            → components/education.tsx
+Skills & technologies        → components/skills.tsx
+Email & contact info         → components/contact.tsx
+Page title & description     → app/layout.tsx
+Colors & design              → app/globals.css
+Social media links           → components/hero.tsx, footer.tsx
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+DEVELOPMENT WORKFLOW
+═══════════════════════════════════════════════════════════════════════════
+
+1. Edit a file in VS Code
+   Example: components/hero.tsx
+
+2. Save the file
+   Ctrl + S (Windows/Linux)
+   Cmd + S (Mac)
+
+3. Browser automatically refreshes
+   (No need to restart!)
+
+4. See your changes instantly
+
+5. Repeat for other files
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+STOP THE DEV SERVER
+═══════════════════════════════════════════════════════════════════════════
+
+Press: Ctrl + C
+(in the VS Code terminal)
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+NEXT STEPS AFTER SETUP
+═══════════════════════════════════════════════════════════════════════════
+
+1. ✓ Update your personal information
+   - Edit components with your details
+   - Save files
+   - Check browser
+
+2. ✓ Customize colors & design
+   - Edit app/globals.css
+   - Try different Tailwind colors
+
+3. ✓ Add your projects
+   - Edit components/projects.tsx
+   - Add project details & links
+
+4. ✓ Update social links
+   - Edit components/contact.tsx
+   - Change GitHub, LinkedIn URLs
+
+5. ✓ Deploy to the web
+   - Push to GitHub
+   - Deploy on Vercel (easiest)
+   - Or Netlify
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+DEPLOY TO VERCEL (RECOMMENDED)
+═══════════════════════════════════════════════════════════════════════════
+
+1. Create GitHub account (github.com)
+2. Create new repository
+3. Push your code to GitHub
+4. Go to vercel.com
+5. Click "New Project"
+6. Import your GitHub repository
+7. Click "Deploy"
+8. Done! Your site is live!
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+USEFUL LINKS
+═══════════════════════════════════════════════════════════════════════════
+
+Node.js Download:           https://nodejs.org/
+VS Code Download:           https://code.visualstudio.com/
+Tailwind CSS Docs:          https://tailwindcss.com/
+React Docs:                 https://react.dev/
+Next.js Docs:               https://nextjs.org/
+Deploy on Vercel:           https://vercel.com/
+GitHub:                     https://github.com/
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+HELPFUL TERMINAL COMMANDS
+═══════════════════════════════════════════════════════════════════════════
+
+Command                     What it does
+─────────────────────────────────────────────────────────────────────────
+pnpm dev                   Start development server
+pnpm build                 Build for production
+pnpm start                 Run production build
+pnpm install               Install dependencies
+npm install -g pnpm       Install pnpm globally
+node --version            Check Node.js version
+code .                     Open VS Code in current folder
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+SUPPORT & HELP
+═══════════════════════════════════════════════════════════════════════════
+
+Read these files for more help:
+- QUICKSTART.md        (Quick 5-minute guide)
+- SETUP.md            (Detailed setup guide)
+- VSCODE_TIPS.md      (VS Code tips & tricks)
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+                    You're all set! Happy coding! 🚀
+
+═══════════════════════════════════════════════════════════════════════════

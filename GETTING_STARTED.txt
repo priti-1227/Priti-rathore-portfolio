@@ -1,0 +1,534 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║               PRITI RATHORE PORTFOLIO - COMPLETE SETUP GUIDE                 ║
+║                                                                              ║
+║                    Your Portfolio is Ready to Customize!                     ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+WELCOME! 👋
+═══════════════════════════════════════════════════════════════════════════════
+
+Your Priti Rathore portfolio has been fully customized with:
+✓ Modern 2026 design trends (Glassmorphism)
+✓ Smooth animations and micro-interactions
+✓ Dark/Light mode support
+✓ Mobile-responsive design
+✓ All content updated with Priti's information
+✓ Professional styling and layouts
+
+This guide will help you set it up and run it on your computer.
+
+
+WHAT YOU NEED (BEFORE STARTING)
+═══════════════════════════════════════════════════════════════════════════════
+
+CHECK THESE OFF:
+
+☐ Node.js installed
+  Download: https://nodejs.org/
+  Check: Open command line, type: node --version
+  
+☐ VS Code installed
+  Download: https://code.visualstudio.com/
+  
+☐ ZIP file extracted
+  Extract the downloaded ZIP to a folder on your computer
+  
+☐ Internet connection
+  (For downloading dependencies)
+
+
+IF YOU DON'T HAVE NODE.JS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Go to: https://nodejs.org/
+2. Download the LTS (Long Term Support) version
+3. Run the installer
+4. Follow the installation wizard
+5. Restart your computer (sometimes needed)
+6. Open command prompt and type: node --version
+   You should see a version number like: v18.17.0
+
+
+STEP-BY-STEP SETUP (TAKES 5 MINUTES)
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: NAVIGATE TO YOUR PROJECT FOLDER
+─────────────────────────────────────────────────────────────────────────────
+
+Windows Users:
+  1. Press Windows + R
+  2. Type: cmd
+  3. Press Enter
+  4. Type: cd path\to\priti-portfolio
+     Example: cd C:\Users\YourName\Downloads\priti-portfolio
+
+Mac/Linux Users:
+  1. Open Terminal
+  2. Type: cd path/to/priti-portfolio
+     Example: cd ~/Downloads/priti-portfolio
+
+OR use VS Code:
+  1. Open VS Code
+  2. File → Open Folder
+  3. Select the priti-portfolio folder
+  4. Click Open
+  5. Press Ctrl + ` (backtick) to open terminal
+
+
+STEP 2: CHECK YOUR PACKAGE MANAGER
+─────────────────────────────────────────────────────────────────────────────
+
+Option A - Using pnpm (RECOMMENDED - Faster):
+
+  1. First time only, install pnpm:
+     npm install -g pnpm
+
+  2. Verify installation:
+     pnpm --version
+     (Should show a version number)
+
+Option B - Using npm (Comes with Node.js):
+
+  1. npm is already installed with Node.js
+  2. Verify: npm --version
+  3. You're ready to go!
+
+CHOOSE ONE AND USE THAT FOR ALL COMMANDS BELOW
+
+
+STEP 3: INSTALL DEPENDENCIES (2 MINUTES)
+─────────────────────────────────────────────────────────────────────────────
+
+In your terminal/command prompt, type:
+
+If using pnpm:
+  pnpm install
+
+If using npm:
+  npm install
+
+Wait for it to finish... (You'll see progress bars)
+The folder "node_modules" will be created with all dependencies.
+
+
+STEP 4: START THE DEVELOPMENT SERVER (30 SECONDS)
+─────────────────────────────────────────────────────────────────────────────
+
+In the same terminal, type:
+
+If using pnpm:
+  pnpm dev
+
+If using npm:
+  npm run dev
+
+You should see output like:
+
+  ▲ Next.js 15.x.x
+  - Local:        http://localhost:3000
+
+  ✓ Ready in 2.3s
+
+
+STEP 5: OPEN IN YOUR WEB BROWSER (10 SECONDS)
+─────────────────────────────────────────────────────────────────────────────
+
+1. Open your web browser (Chrome, Firefox, Safari, Edge, etc.)
+2. Type in the address bar: http://localhost:3000
+3. Press Enter
+4. Your portfolio loads! 🎉
+
+
+CONGRATULATIONS! 🎉
+═══════════════════════════════════════════════════════════════════════════════
+
+Your portfolio is now running! You should see:
+- Hero section with Priti's intro
+- About section with skills
+- Experience timeline
+- Featured projects
+- Education details
+- Contact form
+- Beautiful dark/light mode toggle
+
+
+CUSTOMIZE YOUR PORTFOLIO
+═══════════════════════════════════════════════════════════════════════════════
+
+Now let's make it yours! Edit these files in VS Code:
+
+
+FILE LOCATION                           WHAT TO CHANGE
+────────────────────────────────────────────────────────────────────────────
+components/hero.tsx                    Your name, title, introduction
+components/about.tsx                   Your background and bio
+components/experience.tsx              Your work experience
+components/projects.tsx                Your projects with descriptions
+components/education.tsx               Your education details
+components/contact.tsx                 Your email, phone, location
+components/skills.tsx                  Your technical skills
+components/footer.tsx                  Your name in footer
+
+
+HOW TO MAKE CHANGES
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Open a file in VS Code (double-click the filename)
+2. Find the text you want to change
+3. Edit it
+4. Press Ctrl+S (or Cmd+S on Mac) to save
+5. Look at your browser - it automatically refreshes!
+6. See your changes instantly
+
+
+EXAMPLE: CHANGING YOUR NAME
+─────────────────────────────────────────────────────────────────────────────
+
+1. Open components/hero.tsx in VS Code
+2. Find this line:
+   <h1>Hi, I'm <span className="gradient-text">Priti Rathore</span></h1>
+3. Change "Priti Rathore" to your name
+4. Save the file (Ctrl+S)
+5. Look at your browser - your name changed! ✓
+
+
+EXAMPLE: CHANGING YOUR EMAIL
+─────────────────────────────────────────────────────────────────────────────
+
+1. Open components/contact.tsx
+2. Find this line:
+   value: "priti704607@gmail.com",
+3. Change it to your email
+4. Save the file (Ctrl+S)
+5. Your email updated in the contact section! ✓
+
+
+EXAMPLE: ADDING YOUR PROJECT
+─────────────────────────────────────────────────────────────────────────────
+
+1. Open components/projects.tsx
+2. Find the projects array
+3. Find this section:
+   {
+     title: "Project Name",
+     description: "Description of your project",
+     tags: ["Tech1", "Tech2"],
+     codeLink: "https://github.com/your-repo",
+   },
+4. Change the values to your project info
+5. To add another project, copy-paste this block and edit
+6. Save and check your browser! ✓
+
+
+STOP THE SERVER
+═══════════════════════════════════════════════════════════════════════════════
+
+When you want to stop working:
+
+1. Go to your terminal
+2. Press: Ctrl + C
+3. The server stops
+4. To start again: pnpm dev (or npm run dev)
+
+
+RESTART THE SERVER
+═══════════════════════════════════════════════════════════════════════════════
+
+If something goes wrong:
+
+1. Stop the server: Ctrl + C
+2. Start again: pnpm dev
+3. Or close and reopen the terminal
+
+
+COMMON ISSUES & SOLUTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+ISSUE 1: "Port 3000 already in use"
+─────────────────────────────────────────────────────────────────────────────
+WHAT IT MEANS: Something else is using port 3000
+
+SOLUTION 1A:
+- The dev server will use 3001 instead
+- Go to: http://localhost:3001
+
+SOLUTION 1B:
+- Stop the other program using port 3000
+- Then run: pnpm dev again
+
+
+ISSUE 2: "Command not found: pnpm"
+─────────────────────────────────────────────────────────────────────────────
+WHAT IT MEANS: pnpm is not installed
+
+SOLUTION:
+1. Type: npm install -g pnpm
+2. Wait for it to finish
+3. Then type: pnpm install
+
+
+ISSUE 3: "Cannot find module" error
+─────────────────────────────────────────────────────────────────────────────
+WHAT IT MEANS: Dependencies didn't install properly
+
+SOLUTION:
+1. Stop the server (Ctrl + C)
+2. Delete "node_modules" folder
+3. Delete "pnpm-lock.yaml" file
+4. Type: pnpm install
+5. Wait for it to finish
+6. Type: pnpm dev
+
+
+ISSUE 4: Browser shows blank page
+─────────────────────────────────────────────────────────────────────────────
+WHAT IT MEANS: Page is still loading or error
+
+SOLUTION:
+1. Wait a few more seconds
+2. Refresh browser (Ctrl+R or Cmd+R)
+3. Check terminal for error messages
+4. Open browser DevTools (F12) → Console tab
+
+
+ISSUE 5: Changes not showing in browser
+─────────────────────────────────────────────────────────────────────────────
+WHAT IT MEANS: File didn't save or browser didn't refresh
+
+SOLUTION:
+1. Make sure you saved (Ctrl+S)
+2. Wait 2-3 seconds
+3. Manually refresh browser (Ctrl+R)
+4. Try Ctrl+Shift+R for hard refresh
+
+
+VS CODE KEYBOARD SHORTCUTS
+═══════════════════════════════════════════════════════════════════════════════
+
+ACTION                          WINDOWS/LINUX       MAC
+────────────────────────────────────────────────────────────────────────────
+Open terminal                  Ctrl + `            Cmd + `
+Quick open file                Ctrl + P            Cmd + P
+Save file                      Ctrl + S            Cmd + S
+Find text                      Ctrl + F            Cmd + F
+Find and replace               Ctrl + H            Cmd + H
+Format document                Shift+Alt+F         Shift+Option+F
+Comment line                   Ctrl + /            Cmd + /
+Delete line                    Ctrl+Shift+K        Cmd+Shift+K
+Duplicate line                 Shift+Alt+Down      Shift+Option+Down
+
+
+RECOMMENDED VS CODE EXTENSIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+Click Extensions icon (Ctrl+Shift+X) and search for:
+
+1. "Tailwind CSS IntelliSense"
+   - Autocomplete for CSS classes
+   - Makes coding faster
+
+2. "ES7+ React/Redux/React-Native snippets"
+   - React code snippets
+   - Press "rfc" + Tab for component template
+
+3. "Prettier - Code formatter"
+   - Auto formats your code
+   - Keeps code clean
+
+4. "Thunder Client" or "REST Client"
+   - Test API endpoints (optional)
+
+
+DEPLOYMENT OPTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+When you're ready to deploy your portfolio online:
+
+
+OPTION 1: VERCEL (EASIEST - RECOMMENDED)
+─────────────────────────────────────────────────────────────────────────────
+
+1. Push your code to GitHub
+   - Create GitHub account: github.com
+   - Create new repository
+   - Push your project
+
+2. Go to: vercel.com
+3. Click "New Project"
+4. Import your GitHub repository
+5. Click "Deploy"
+6. Your site is LIVE! 🎉
+
+Cost: FREE
+
+
+OPTION 2: NETLIFY
+─────────────────────────────────────────────────────────────────────────────
+
+1. Build the project:
+   pnpm build
+
+2. Go to: netlify.com
+3. Drag and drop the ".next" folder
+4. Your site is live!
+
+Cost: FREE
+
+
+OPTION 3: GITHUB PAGES
+─────────────────────────────────────────────────────────────────────────────
+
+1. Follow setup in advanced documentation
+2. Build: pnpm build
+3. Deploy the "out" folder
+4. Your site is live!
+
+Cost: FREE
+
+
+ALL OPTIONS ARE FREE! 🎉
+
+
+PRODUCTION BUILD
+═══════════════════════════════════════════════════════════════════════════════
+
+Before deploying, create a production build:
+
+pnpm build
+
+Then test it locally:
+
+pnpm start
+
+If everything works, you're ready to deploy!
+
+
+HELPFUL FILES IN YOUR PROJECT
+═══════════════════════════════════════════════════════════════════════════════
+
+README.md              Main documentation
+QUICKSTART.md          5-minute quick guide
+SETUP.md              Detailed setup guide
+VSCODE_TIPS.md        VS Code tips and tricks
+INSTALLATION.txt      Visual installation guide
+package.json          Project dependencies
+tailwind.config.ts    Style configuration
+next.config.mjs       Next.js settings
+
+
+QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+TASK                                   COMMAND
+────────────────────────────────────────────────────────────────────────────
+Navigate to project folder             cd path/to/priti-portfolio
+Install dependencies (first time)      pnpm install
+Start development server               pnpm dev
+Stop development server                Ctrl + C
+Build for production                   pnpm build
+Start production version               pnpm start
+Check Node version                     node --version
+Check npm version                      npm --version
+Check pnpm version                     pnpm --version
+
+
+SUPPORT & HELP
+═══════════════════════════════════════════════════════════════════════════════
+
+If you get stuck, read these files:
+
+1. README.md          - Overview and quick start
+2. QUICKSTART.md      - 5-minute guide
+3. SETUP.md          - Detailed instructions
+4. VSCODE_TIPS.md    - VS Code help
+
+Online Resources:
+
+- Next.js: nextjs.org/docs
+- React: react.dev
+- Tailwind: tailwindcss.com
+- TypeScript: typescriptlang.org
+
+
+CONGRATULATIONS! YOU'RE READY 🚀
+═══════════════════════════════════════════════════════════════════════════════
+
+You now have:
+✓ A modern, beautiful portfolio website
+✓ All tools to customize it
+✓ Knowledge to deploy it online
+✓ Everything you need to succeed
+
+Next steps:
+1. Run pnpm dev
+2. Customize with your information
+3. Test on different devices
+4. Deploy to the web
+5. Share with the world!
+
+
+IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ALWAYS SAVE YOUR FILES
+   - VS Code: Ctrl+S
+   - Mac: Cmd+S
+   - You'll see a dot on the filename if unsaved
+
+2. BROWSER CACHING
+   - If changes don't show, try: Ctrl+Shift+R (hard refresh)
+
+3. TERMINAL ERRORS
+   - Read error messages carefully - they often tell you what's wrong
+
+4. BACKUP YOUR WORK
+   - Use GitHub to backup your project
+   - Or keep copies of important files
+
+5. HAVE FUN!
+   - Experiment with different styles
+   - Try changing colors, fonts, layouts
+   - Make it uniquely yours!
+
+
+FINAL CHECKLIST ✓
+═══════════════════════════════════════════════════════════════════════════════
+
+Before launching your portfolio:
+
+☐ All personal information updated
+☐ All social links working
+☐ Project descriptions accurate
+☐ Email address correct
+☐ Portfolio looks good on mobile
+☐ Portfolio looks good on desktop
+☐ Dark mode works
+☐ Light mode works
+☐ All links are clickable
+☐ No typos in content
+☐ Contact form works
+☐ Loading time is fast
+
+
+READY TO START? 🎯
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Open terminal in your project folder
+2. Type: pnpm install
+3. Type: pnpm dev
+4. Open: http://localhost:3000
+5. Start customizing!
+
+Your portfolio is waiting for you! 🚀
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Questions? Read SETUP.md or VSCODE_TIPS.md for detailed help.
+
+Happy coding! ✨
+
+═══════════════════════════════════════════════════════════════════════════════
