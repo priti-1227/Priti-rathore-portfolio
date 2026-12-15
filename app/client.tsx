@@ -23,7 +23,7 @@ export default function ClientLayout({
         </noscript>
         <AnimatedBackground />
         <Header />
-        <main className="flex-1 relative z-10">{children}</main>
+        <main id="main-content" className="flex-1 relative z-10" tabIndex={-1}>{children}</main>
         <Footer />
       </div>
     </ThemeProvider>

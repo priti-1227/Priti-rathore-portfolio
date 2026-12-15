@@ -4,19 +4,22 @@
 
 @layer base {
   :root {
+    --obsidian: 240 6% 4%;
+    --cyan: 188 94% 43%;
+    --violet: 258 90% 66%;
     --background: 240 10% 98%;
     --foreground: 240 10% 10%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 10%;
-    --primary: 260 80% 56%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 70% 60%;
+    --primary: 188 94% 43%;
+    --primary-foreground: 240 6% 4%;
+    --secondary: 258 90% 66%;
     --secondary-foreground: 0 0% 100%;
     --muted: 240 5% 90%;
     --muted-foreground: 240 5% 45%;
-    --accent: 280 85% 62%;
+    --accent: 258 90% 66%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -30,25 +33,25 @@
   }
 
   .dark {
-    --background: 240 10% 8%;
-    --foreground: 0 0% 95%;
-    --card: 240 8% 14%;
-    --card-foreground: 0 0% 95%;
-    --popover: 240 8% 12%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 260 80% 56%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 70% 60%;
+    --background: 240 6% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 8% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 188 94% 43%;
+    --primary-foreground: 240 6% 4%;
+    --secondary: 258 90% 66%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 240 5% 30%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 280 85% 62%;
+    --muted: 240 5% 14%;
+    --muted-foreground: 240 5% 72%;
+    --accent: 258 90% 66%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 8% 22%;
-    --input: 240 8% 20%;
-    --ring: 260 80% 56%;
+    --border: 240 8% 18%;
+    --input: 240 8% 14%;
+    --ring: 188 94% 43%;
   }
 }
 
@@ -59,8 +62,11 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
-    padding-top: 4rem; /* 64px, matches the header height */
-    letter-spacing: 0.3px;
+    padding-top: 4rem;
+    letter-spacing: 0.01em;
+    background-image:
+      radial-gradient(circle at 15% 12%, hsl(var(--cyan) / 7%), transparent 24rem),
+      radial-gradient(circle at 85% 18%, hsl(var(--violet) / 7%), transparent 26rem);
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -86,15 +92,48 @@
 
 /* Glassmorphism utilities */
 .glass {
-  @apply bg-white/80 dark:bg-white/10 backdrop-blur-md border border-white/20 dark:border-white/10;
+  @apply bg-white/80 dark:bg-white/[0.04] backdrop-blur-xl border border-black/10 dark:border-white/[0.09];
 }
 
 .glass-sm {
-  @apply bg-white/70 dark:bg-white/5 backdrop-blur-lg border border-white/20 dark:border-white/10;
+  @apply bg-white/70 dark:bg-white/[0.025] backdrop-blur-lg border border-black/10 dark:border-white/[0.08];
 }
 
 .glass-hover {
-  @apply glass transition-all duration-300 hover:bg-white/90 dark:hover:bg-white/20 hover:border-white/30 dark:hover:border-white/20;
+  @apply glass transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/35 hover:shadow-[0_18px_50px_-28px_hsl(var(--cyan)/0.42)];
+}
+
+.precision-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--foreground) / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--foreground) / 5%) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black 10%, transparent 92%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(hsl(var(--foreground) / 12%) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, black 20%, transparent 88%);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--cyan));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Animations */

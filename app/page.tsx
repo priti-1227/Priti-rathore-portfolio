@@ -8,7 +8,7 @@ import Contact from "@/components/contact"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Priti Rathore | Full Stack Developer & ISRO Graduate Apprentice",
+  title: "Priti Rathore | Software Engineer & ISRO Graduate Apprentice",
   description:
     "Explore the portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO Space Applications Centre. Specializing in React.js, Node.js, and modern web technologies with a strong foundation in computer science.",
 }

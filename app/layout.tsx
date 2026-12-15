@@ -14,12 +14,13 @@ const fontSans = FontSans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://priti-rathore.dev"),
-  title: "Priti Rathore | Full Stack Developer & ISRO Graduate Apprentice",
+  title: "Priti Rathore | Software Engineer & Agentic AI Engineer",
   description:
-    "Portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO. Specializing in React.js, Node.js, MongoDB, and modern web technologies.",
+    "Portfolio of Priti Rathore, a software engineer and Graduate Apprentice at ISRO, specializing in React.js, Node.js, MongoDB, and modern full-stack systems.",
   keywords: [
     "Priti Rathore",
     "Software Engineer",
+    "Agentic AI Engineer",
     "Full Stack Developer",
     "React.js",
     "Node.js",
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://priti-rathore.dev",
-    title: "Priti Rathore | Full Stack Developer & ISRO Graduate Apprentice",
+    title: "Priti Rathore | Software Engineer & Agentic AI Engineer",
     description:
       "Portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO. Specializing in React.js, Node.js, MongoDB, and modern web technologies.",
     siteName: "Priti Rathore Portfolio",
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Priti Rathore | Full Stack Developer & ISRO Graduate Apprentice",
+    title: "Priti Rathore | Software Engineer & Agentic AI Engineer",
     description:
       "Portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO. Specializing in React.js, Node.js, MongoDB, and modern web technologies.",
     creator: "@maskeynihal",
@@ -84,11 +85,17 @@ export default function RootLayout({
           }
 
           body {
-            font-family: var(--font-mono);
+            font-family: var(--font-sans);
           }
         `}</style>
       </head>
-      <body className={cn("min-h-screen bg-background font-mono antialiased", fontSans.variable)}>
+      <body className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable)}>
+        <a
+          href="#main-content"
+          className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-lg bg-cyan px-4 py-2 font-semibold text-obsidian transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <Suspense>
           <ClientLayout>{children}</ClientLayout>
         </Suspense>

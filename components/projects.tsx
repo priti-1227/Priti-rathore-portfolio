@@ -1,6 +1,15 @@
-import { Card, CardContent } from "@/components/ui/card"
+"use client"
+
 import { Button } from "@/components/ui/button"
-import { ExternalLink, Github } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { ArrowUpRight, Github, Network } from "lucide-react"
 import Link from "next/link"
 import OpenSource from "./open-source"
 
@@ -12,75 +21,147 @@ export default function Projects() {
         "A comprehensive full-stack solution for managing warehouse operations. Built with React.js, Node.js, MongoDB, and integrated with real-time inventory tracking.",
       tags: ["React.js", "Node.js", "MongoDB", "Express.js"],
       codeLink: "https://github.com/priti-1227/warehouse-management",
+      problem: "Coordinate inventory and warehouse operations in a consistent, accessible interface.",
+      flow: ["Operations UI", "API service", "MongoDB", "Inventory update"],
     },
     {
       title: "e-Sports Tournament Platform",
       description: "A dynamic platform for organizing and managing e-sports tournaments. Features user registration, team management, bracket generation, and real-time score updates.",
       tags: ["React.js", "Redux", "Node.js", "PostgreSQL"],
       codeLink: "https://github.com/priti-1227/esports-tournament",
+      problem: "Organize tournament registration, team data, brackets, and live score updates.",
+      flow: ["Participant", "Tournament API", "PostgreSQL", "Bracket + score"],
     },
     {
       title: "File Sharing Application",
       description: "A secure file sharing platform with encryption support. Built with React.js frontend and Node.js backend, featuring drag-and-drop uploads and share links.",
       tags: ["React.js", "Node.js", "Express.js", "File Upload"],
       codeLink: "https://github.com/priti-1227/file-sharing-app",
+      problem: "Make file uploads and share links straightforward while keeping transfer flows secure.",
+      flow: ["Upload UI", "Express API", "File storage", "Secure link"],
     },
     {
       title: "Internal Company Website",
       description: "A responsive company portal with employee directory, project management, and internal communication tools. Modern design with Tailwind CSS.",
       tags: ["React.js", "Tailwind CSS", "Node.js", "MongoDB"],
       codeLink: "https://github.com/priti-1227/company-portal",
+      problem: "Provide a responsive internal portal for employee and project information.",
+      flow: ["Employee UI", "Node.js API", "MongoDB", "Project view"],
     },
   ]
 
   return (
-    <section id="projects" className="py-32 bg-gradient-to-b from-muted/10 to-background">
+    <section id="projects" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container px-4 md:px-6 mx-auto">
-        <div className="space-y-16">
-          <div className="space-y-4 text-center max-w-2xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold">Featured Projects</h2>
+        <div className="space-y-10 md:space-y-12">
+          <div className="mx-auto max-w-2xl space-y-4 text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl">Featured Projects</h2>
             <p className="text-lg text-muted-foreground">
               Showcasing my experience with full-stack development and modern web technologies
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
             {projects.map((project, index) => (
-              <div 
-                key={index} 
-                className="project-card"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="glass-hover rounded-2xl p-7 h-full flex flex-col">
-                  <div className="flex-1 mb-6">
-                    <h3 className="project-title text-2xl mb-3">{project.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{project.description}</p>
+              <Dialog key={project.title}>
+                <DialogTrigger asChild>
+                  <button
+                    type="button"
+                    className={`glass-hover group flex min-h-[220px] flex-col text-left sm:min-h-[250px] ${
+                      index === 0
+                        ? "lg:col-span-7"
+                        : index === 1
+                          ? "lg:col-span-5"
+                          : index === 2
+                            ? "lg:col-span-5"
+                            : "lg:col-span-7"
+                    } rounded-2xl p-5 sm:p-6 md:p-7`}
+                    aria-label={`View details for ${project.title}`}
+                  >
+                    <div className="mb-8 flex items-start justify-between gap-4">
+                      <div className="rounded-lg border border-cyan/20 bg-cyan/[0.06] p-2.5 text-cyan">
+                        <Network className="h-5 w-5" />
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan" />
+                    </div>
+
+                    <div className="mt-auto">
+                      <h3 className="mb-3 text-xl font-bold tracking-tight text-foreground group-hover:text-cyan sm:text-2xl">
+                        {project.title}
+                      </h3>
+                      <p className="mb-5 line-clamp-3 leading-relaxed text-muted-foreground">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="project-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </button>
+                </DialogTrigger>
+
+                <DialogContent className="max-h-[88vh] max-w-3xl overflow-y-auto rounded-2xl border-white/[0.10] bg-background/95 p-0 backdrop-blur-xl">
+                  <DialogHeader className="border-b border-border/70 p-6 pr-14">
+                    <DialogTitle className="text-2xl">{project.title}</DialogTitle>
+                    <DialogDescription className="leading-relaxed">
+                      {project.description}
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  <div className="grid gap-5 p-6 md:grid-cols-2">
+                    <div className="glass rounded-xl p-5">
+                      <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
+                        Problem
+                      </p>
+                      <p className="leading-relaxed text-muted-foreground">{project.problem}</p>
+                    </div>
+
+                    <div className="glass rounded-xl p-5">
+                      <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-violet">
+                        System flow
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2" aria-label="System workflow">
+                        {project.flow.map((step, flowIndex) => (
+                          <div key={step} className="flex items-center gap-2">
+                            <span className="rounded-md border border-white/[0.10] bg-white/[0.04] px-2.5 py-2 text-xs font-medium">
+                              {step}
+                            </span>
+                            {flowIndex < project.flow.length - 1 && (
+                              <ArrowUpRight className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  
-                  <div className="space-y-4">
-                    <div className="project-tags flex flex-wrap gap-2">
-                      {project.tags.map((tag, i) => (
-                        <span key={i} className="project-tag">
+
+                  <div className="border-t border-border/70 p-6">
+                    <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      Tech stack
+                    </p>
+                    <div className="mb-6 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="project-tag">
                           {tag}
                         </span>
                       ))}
                     </div>
-                    
-                    <div className="project-links">
-                      <Button size="sm" asChild className="bg-primary hover:bg-accent rounded-lg">
-                        <Link href={project.codeLink} target="_blank" rel="noopener noreferrer">
-                          <Github className="mr-2 h-4 w-4" /> View Code
-                        </Link>
-                      </Button>
-                    </div>
+                    <Button asChild className="rounded-lg bg-cyan text-obsidian hover:bg-cyan/90">
+                      <Link href={project.codeLink} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2 h-4 w-4" /> View source
+                      </Link>
+                    </Button>
                   </div>
-                </div>
-              </div>
+                </DialogContent>
+              </Dialog>
             ))}
           </div>
 
           {/* Include Open Source section directly under Projects */}
-          <div className="mt-20">
+          <div>
             <OpenSource />
           </div>
         </div>

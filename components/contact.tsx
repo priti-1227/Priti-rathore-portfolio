@@ -28,20 +28,20 @@ export default function Contact() {
 
   return (
     <div className="w-full bg-gradient-to-b from-muted/20 to-background">
-      <section id="contact" className="py-32">
+      <section id="contact" className="py-12 sm:py-16 lg:py-20">
         <div className="container px-4 md:px-6 mx-auto">
-          <div className="space-y-16">
+          <div className="space-y-10 md:space-y-12">
             <div className="space-y-4 text-center max-w-2xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-bold">Get In Touch</h2>
+              <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl">Get In Touch</h2>
               <p className="text-lg text-muted-foreground">
                 I&apos;d love to connect and discuss opportunities. Feel free to reach out!
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3 lg:gap-8">
               <div className="lg:col-span-2">
-                <div className="glass-hover rounded-2xl p-8">
-                  <form action="https://formspree.io/f/xanoenzo" method="POST" className="space-y-6">
+                <div className="glass-hover rounded-2xl p-5 sm:p-6 md:p-8">
+                  <form action="https://formspree.io/f/xanoenzo" method="POST" className="space-y-5 sm:space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <label htmlFor="name" className="text-sm font-semibold">
@@ -86,7 +86,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-5 lg:space-y-6">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="glass-hover rounded-xl p-6 flex items-start gap-4">
                     <div className="bg-primary/20 p-3 rounded-lg mt-0.5 text-primary">{info.icon}</div>

@@ -7,7 +7,6 @@ import { ModeToggle } from "./mode-toggle"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { usePathname } from "next/navigation"
 import { motion } from "framer-motion"
 import Link from "next/link"
 
@@ -26,7 +25,6 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
-  const pathname = usePathname()
 
   // Function to determine which section is currently in view
   const determineActiveSection = useCallback(() => {
@@ -107,7 +105,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-6">
+        <nav className="hidden md:flex items-center space-x-6" aria-label="Primary navigation">
           <div className="relative flex space-x-4 items-center">
             {navItems.map((item, index) => {
               const isActive = activeSection === item.href.substring(1)
@@ -130,6 +128,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     onClick={(e) => scrollToSection(e, item.href)}
+                    aria-current={isActive ? "page" : undefined}
                     className={cn(
                       "text-sm font-medium transition-colors px-3 py-2 rounded-md relative",
                       isActive ? "text-primary font-semibold" : "text-muted-foreground hover:text-foreground",

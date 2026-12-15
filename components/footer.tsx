@@ -2,13 +2,13 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t bg-gradient-to-b from-background to-muted/20 py-12 md:py-16">
+    <footer className="border-t border-border/70 bg-background/80 py-12 md:py-16 backdrop-blur-sm">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center justify-center gap-6 text-center">
           <div className="space-y-3">
             <h3 className="text-lg font-semibold text-foreground">Priti Rathore</h3>
             <p className="text-sm text-muted-foreground max-w-md">
-              Full Stack Developer | Graduate Apprentice at ISRO | Building scalable web applications
+              Software Engineer | Graduate Apprentice at ISRO | Building reliable systems and modern web applications
             </p>
           </div>
           
