@@ -75,8 +75,18 @@ export default function Projects() {
                           : index === 2
                             ? "lg:col-span-5"
                             : "lg:col-span-7"
-                    } rounded-2xl p-5 sm:p-6 md:p-7`}
+                    } spotlight-card rounded-2xl p-5 sm:p-6 md:p-7`}
                     aria-label={`View details for ${project.title}`}
+                    onPointerMove={(event) => {
+                      if (event.pointerType === "touch") return
+                      const bounds = event.currentTarget.getBoundingClientRect()
+                      event.currentTarget.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`)
+                      event.currentTarget.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`)
+                    }}
+                    onPointerLeave={(event) => {
+                      event.currentTarget.style.setProperty("--spotlight-x", "50%")
+                      event.currentTarget.style.setProperty("--spotlight-y", "50%")
+                    }}
                   >
                     <div className="mb-8 flex items-start justify-between gap-4">
                       <div className="rounded-lg border border-cyan/20 bg-cyan/[0.06] p-2.5 text-cyan">

@@ -1,16 +1,47 @@
 import { Card, CardContent } from "@/components/ui/card"
+"use client"
+
+import type { FormEvent } from "react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, MapPin, Phone } from "lucide-react"
+import { Check, Copy, LoaderCircle, Mail, MapPin, Phone } from "lucide-react"
+import Magnetic from "@/components/magnetic"
+
+const contactEmail = "priti704607@gmail.com"
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? ""
+
+type ContactIntent = "recruiter" | "referral"
+type Feedback = { type: "success" | "error"; message: string } | null
+
+interface Web3FormsResult {
+  success: boolean
+  message?: string
+}
+
+function isWeb3FormsResult(value: unknown): value is Web3FormsResult {
+  if (typeof value !== "object" || value === null) return false
+
+  const result = value as Record<string, unknown>
+  return (
+    typeof result.success === "boolean" &&
+    (result.message === undefined || typeof result.message === "string")
+  )
+}
 
 export default function Contact() {
+  const [intent, setIntent] = useState<ContactIntent>("recruiter")
+  const [feedback, setFeedback] = useState<Feedback>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
+
   const contactInfo = [
     {
       icon: <Mail className="h-6 w-6 text-primary" />,
       title: "Email",
-      value: "priti704607@gmail.com",
-      link: "mailto:priti704607@gmail.com",
+      value: contactEmail,
+      link: `mailto:${contactEmail}`,
     },
     {
       icon: <Phone className="h-6 w-6 text-primary" />,
@@ -25,6 +56,102 @@ export default function Contact() {
       link: "https://maps.google.com/?q=Ahmedabad,Gujarat",
     },
   ]
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+
+    if (!accessKey) {
+      setFeedback({
+        type: "error",
+        message: "The online form is not configured yet. Please email me directly at priti704607@gmail.com.",
+      })
+      return
+    }
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const name = String(formData.get("name") ?? "").trim()
+    const email = String(formData.get("email") ?? "").trim()
+    const subject = String(formData.get("subject") ?? "").trim()
+    const message = String(formData.get("message") ?? "").trim()
+
+    if (!name || !email || !subject || !message) {
+      setFeedback({ type: "error", message: "Please complete each field before sending." })
+      return
+    }
+
+    const intentLabel = intent === "recruiter" ? "Recruiter outreach" : "Referral"
+    setIsSubmitting(true)
+    setFeedback(null)
+
+    let response: Response
+    try {
+      response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name,
+          from_name: name,
+          email,
+          subject: `[${intentLabel}] ${subject}`,
+          message: `Intent: ${intentLabel}\n\n${message}`,
+          botcheck: "",
+        }),
+      })
+    } catch {
+      setFeedback({
+        type: "error",
+        message: "Unable to reach the email service. Please try again or email me directly.",
+      })
+      setIsSubmitting(false)
+      return
+    }
+
+    let result: unknown
+    try {
+      result = await response.json()
+    } catch {
+      setFeedback({
+        type: "error",
+        message: "The email service returned an unreadable response. Please email me directly.",
+      })
+      setIsSubmitting(false)
+      return
+    }
+
+    if (!response.ok || !isWeb3FormsResult(result) || !result.success) {
+      const message =
+        isWeb3FormsResult(result) && result.message
+          ? result.message
+          : "Your message could not be sent. Please try again or email me directly."
+      setFeedback({ type: "error", message })
+      setIsSubmitting(false)
+      return
+    }
+
+    form.reset()
+    setIntent("recruiter")
+    setFeedback({ type: "success", message: "Thanks — your message has been sent. I’ll be in touch soon." })
+    setIsSubmitting(false)
+  }
+
+  const handleCopyEmail = async () => {
+    if (!navigator.clipboard) {
+      setCopyStatus("failed")
+      return
+    }
+
+    try {
+      await navigator.clipboard.writeText(contactEmail)
+      setCopyStatus("copied")
+    } catch {
+      setCopyStatus("failed")
+    }
+  }
 
   return (
     <div className="w-full bg-gradient-to-b from-muted/20 to-background">
@@ -41,48 +168,99 @@ export default function Contact() {
             <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3 lg:gap-8">
               <div className="lg:col-span-2">
                 <div className="glass-hover rounded-2xl p-5 sm:p-6 md:p-8">
-                  <form action="https://formspree.io/f/xanoenzo" method="POST" className="space-y-5 sm:space-y-6">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <label htmlFor="name" className="text-sm font-semibold">
-                            Name
-                          </label>
-                          <Input id="name" name="name" placeholder="Your name" required className="bg-background/50 border-border" />
-                        </div>
-                        <div className="space-y-2">
-                          <label htmlFor="email" className="text-sm font-semibold">
-                            Email
-                          </label>
-                          <Input id="email" name="email" type="email" placeholder="Your email" required className="bg-background/50 border-border" />
-                        </div>
+                  {!accessKey && (
+                    <p className="mb-5 rounded-lg border border-violet/25 bg-violet/[0.08] p-3 text-sm text-muted-foreground" role="status">
+                      Online form setup is pending. You can email me directly at{" "}
+                      <a className="font-medium text-cyan underline underline-offset-4" href={`mailto:${contactEmail}`}>
+                        {contactEmail}
+                      </a>
+                      . Add your Web3Forms key to <code>.env.local</code> and rebuild to enable submissions.
+                    </p>
+                  )}
+
+                  <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6" aria-busy={isSubmitting}>
+                    <fieldset className="space-y-2" disabled={isSubmitting}>
+                      <legend className="text-sm font-semibold">What brings you here?</legend>
+                      <div className="flex flex-wrap gap-2" role="group" aria-label="Message intent">
+                        {(
+                          [
+                            ["recruiter", "Recruiter"],
+                            ["referral", "Referral"],
+                          ] as const
+                        ).map(([value, label]) => (
+                          <button
+                            key={value}
+                            type="button"
+                            aria-pressed={intent === value}
+                            onClick={() => setIntent(value)}
+                            className={`min-h-10 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                              intent === value
+                                ? "border-cyan/50 bg-cyan/10 text-cyan"
+                                : "border-border text-muted-foreground hover:border-cyan/30 hover:text-foreground"
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <label htmlFor="name" className="text-sm font-semibold">Name</label>
+                        <Input id="name" name="name" autoComplete="name" placeholder="Your name" required className="bg-background/50 border-border" />
                       </div>
                       <div className="space-y-2">
-                        <label htmlFor="subject" className="text-sm font-semibold">
-                          Subject
-                        </label>
-                        <Input id="subject" name="subject" placeholder="Subject of your message" required className="bg-background/50 border-border" />
+                        <label htmlFor="email" className="text-sm font-semibold">Email</label>
+                        <Input id="email" name="email" type="email" autoComplete="email" placeholder="Your email" required className="bg-background/50 border-border" />
                       </div>
-                      <div className="space-y-2">
-                        <label htmlFor="message" className="text-sm font-semibold">
-                          Message
-                        </label>
-                        <Textarea
-                          id="message"
-                          name="message"
-                          placeholder="Your message"
-                          className="min-h-[150px] bg-background/50 border-border"
-                          required
-                        />
-                      </div>
-                      <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:shadow-lg hover:shadow-primary/50 text-white font-semibold rounded-lg">
-                        Send Message
+                    </div>
+                    <div className="space-y-2">
+                      <label htmlFor="subject" className="text-sm font-semibold">Subject</label>
+                      <Input id="subject" name="subject" placeholder="Subject of your message" required className="bg-background/50 border-border" />
+                    </div>
+                    <div className="space-y-2">
+                      <label htmlFor="message" className="text-sm font-semibold">Message</label>
+                      <Textarea
+                        id="message"
+                        name="message"
+                        placeholder="How can I help?"
+                        className="min-h-[130px] bg-background/50 border-border sm:min-h-[150px]"
+                        required
+                      />
+                    </div>
+                    <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+                    <Magnetic className="flex w-full">
+                      <Button
+                        type="submit"
+                        disabled={!accessKey || isSubmitting}
+                        className="w-full rounded-lg bg-gradient-to-r from-primary to-accent font-semibold text-white hover:shadow-lg hover:shadow-primary/30"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                            Sending…
+                          </>
+                        ) : (
+                          "Send Message"
+                        )}
                       </Button>
-                      <noscript>
-                        <p className="text-sm text-center text-muted-foreground mt-2">
-                          Please enable JavaScript to use the form, or email me directly.
-                        </p>
-                      </noscript>
-                    </form>
+                    </Magnetic>
+                    {feedback && (
+                      <p
+                        className={`text-sm ${feedback.type === "success" ? "text-cyan" : "text-destructive"}`}
+                        role={feedback.type === "error" ? "alert" : "status"}
+                        aria-live="polite"
+                      >
+                        {feedback.message}
+                      </p>
+                    )}
+                    <noscript>
+                      <p className="mt-2 text-center text-sm text-muted-foreground">
+                        Please enable JavaScript to use the form, or email me directly.
+                      </p>
+                    </noscript>
+                  </form>
                 </div>
               </div>
 
@@ -103,6 +281,23 @@ export default function Contact() {
                         </a>
                       ) : (
                         <p className="text-muted-foreground text-sm mt-1">{info.value}</p>
+                      )}
+                      {info.title === "Email" && (
+                        <div className="mt-3">
+                          <Button type="button" variant="outline" size="sm" onClick={handleCopyEmail}>
+                            {copyStatus === "copied" ? (
+                              <Check className="mr-2 h-4 w-4" />
+                            ) : (
+                              <Copy className="mr-2 h-4 w-4" />
+                            )}
+                            {copyStatus === "copied" ? "Copied" : "Copy Email"}
+                          </Button>
+                          {copyStatus === "failed" && (
+                            <p className="mt-2 text-xs text-muted-foreground" role="status">
+                              Copy unavailable. Please select the email address above.
+                            </p>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>

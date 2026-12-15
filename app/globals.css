@@ -103,6 +103,45 @@
   @apply glass transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/35 hover:shadow-[0_18px_50px_-28px_hsl(var(--cyan)/0.42)];
 }
 
+.spotlight-card {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--spotlight-x) var(--spotlight-y),
+    hsl(var(--cyan) / 14%),
+    transparent 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:focus-within::before {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .spotlight-card::before {
+    opacity: 0.35;
+  }
+}
+
 .precision-grid {
   background-image:
     linear-gradient(to right, hsl(var(--foreground) / 5%) 1px, transparent 1px),

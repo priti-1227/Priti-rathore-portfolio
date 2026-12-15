@@ -6,6 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import AnimatedBackground from "@/components/animated-background"
 import NoScriptStyles from "@/components/noscript-styles"
+import ScrollProgress from "@/components/scroll-progress"
 
 export default function ClientLayout({
   children,
@@ -15,6 +16,7 @@ export default function ClientLayout({
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
       <NoScriptStyles />
+      <ScrollProgress />
       <div className="relative flex min-h-screen flex-col overflow-hidden">
         <noscript>
           <div className="bg-yellow-100 dark:bg-yellow-900 p-4 text-center text-sm">

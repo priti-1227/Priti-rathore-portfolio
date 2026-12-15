@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 import ParticlePortrait from "./particle-portrait"
+import Magnetic from "@/components/magnetic"
 
 type EngineerMode = "software" | "agentic"
 
@@ -92,23 +93,27 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-lg bg-cyan text-obsidian hover:bg-cyan/90"
-              >
-                <Link href="#projects">View selected work</Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="rounded-lg glass border-cyan/25 hover:border-cyan/50"
-              >
-                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-4 w-4" /> Resume
-                </a>
-              </Button>
+              <Magnetic>
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-lg bg-cyan text-obsidian hover:bg-cyan/90"
+                >
+                  <Link href="#projects">View selected work</Link>
+                </Button>
+              </Magnetic>
+              <Magnetic>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="rounded-lg glass border-cyan/25 hover:border-cyan/50"
+                >
+                  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                    <Download className="mr-2 h-4 w-4" /> Resume
+                  </a>
+                </Button>
+              </Magnetic>
               <div className="flex gap-2">
                 <Button variant="outline" size="icon" className="glass h-11 w-11 rounded-lg" asChild>
                   <Link href="https://github.com/priti-1227" target="_blank" rel="noopener noreferrer">
