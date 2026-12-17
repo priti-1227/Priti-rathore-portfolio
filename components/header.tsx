@@ -3,7 +3,7 @@
 import type { MouseEvent } from "react"
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Download, Menu, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import Link from "next/link"
 
 import { ModeToggle } from "./mode-toggle"
@@ -17,14 +17,12 @@ const navItems = [
   { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
   { name: "Education", href: "#education" },
-  { name: "Blog", href: "#blog" },
   { name: "Contact Me", href: "#contact" },
 ] as const
 
-const observedSectionIds = [...navItems.map((item) => item.href.slice(1)), "open-source", "skills"]
+const observedSectionIds = [...navItems.map((item) => item.href.slice(1)), "skills"]
 
 function getNavigationSection(sectionId: string) {
-  if (sectionId === "open-source") return "projects"
   if (sectionId === "skills") return "experience"
   return sectionId
 }
@@ -109,7 +107,7 @@ export default function Header() {
             <span className="flex min-w-0 items-center gap-1.5 rounded-full border border-cyan/20 bg-cyan/[0.06] px-2 py-1 text-cyan sm:gap-2 sm:px-3">
               <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-cyan shadow-[0_0_10px_hsl(var(--cyan))]" />
               <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] min-[380px]:inline sm:text-[11px]">
-                Open to 2027 Roles
+                Open to Opportunities
               </span>
               <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.1em] min-[380px]:hidden">
                 Open 2027
@@ -147,38 +145,19 @@ export default function Header() {
           </nav>
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
-            <Link
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 px-3 text-sm font-medium text-foreground transition-colors hover:border-cyan/40 hover:text-cyan"
-            >
-              <Download className="h-4 w-4" />
-              Resume
-            </Link>
             <Magnetic>
               <Link
                 href="#contact"
                 onClick={(event) => navigateToSection(event, "#contact")}
                 className="inline-flex h-10 items-center rounded-full bg-cyan px-4 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan/90"
               >
-                Hire / Refer
+                Get in Touch
               </Link>
             </Magnetic>
             <ModeToggle />
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-1 xl:hidden">
-            <Link
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open resume in a new tab"
-              title="Resume"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/10 hover:text-cyan"
-            >
-              <Download className="h-4 w-4" />
-            </Link>
             <Magnetic>
               <Link
                 href="#contact"

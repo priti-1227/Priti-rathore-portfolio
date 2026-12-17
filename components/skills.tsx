@@ -3,24 +3,32 @@ import { Badge } from "@/components/ui/badge"
 export default function Skills() {
   const skillCategories = [
     {
+      category: "Languages",
+      skills: ["JavaScript (ES6+)", "TypeScript", "Python", "C", "HTML5", "CSS3", "SQL"],
+    },
+    {
       category: "Frontend",
-      skills: ["JavaScript", "React.js", "TypeScript", "HTML/CSS", "Tailwind CSS"],
+      skills: ["React.js", "Redux", "Hooks", "Tailwind CSS", "Chakra UI", "Material-UI", "jQuery", "Responsive Web Design", "Cross-Browser Compatibility"],
     },
     {
       category: "Backend",
-      skills: ["Node.js", "Express.js", "Python", "REST APIs", "Server Design"],
+      skills: ["Node.js", "Express.js", "Flask", "RESTful API Design", "API Integration", "Authentication", "JSON"],
     },
     {
       category: "Databases",
-      skills: ["MongoDB", "PostgreSQL", "MySQL", "Data Modeling", "SQL"],
+      skills: ["MongoDB", "PostgreSQL", "SQLite3"],
     },
     {
-      category: "Tools & DevOps",
-      skills: ["Git", "VS Code", "npm/pnpm", "Linux", "Postman"],
+      category: "Practices & Full Stack",
+      skills: ["MERN Stack Development", "SDLC", "Agile", "Debugging", "Cross-Functional Collaboration"],
+    },
+    {
+      category: "Tools & Version Control",
+      skills: ["Git", "GitHub", "VS Code", "Vercel", "Postman", "npm", "Swagger"],
     },
     {
       category: "Soft Skills",
-      skills: ["Problem Solving", "Team Collaboration", "Communication", "Project Management"],
+      skills: ["Interpersonal & Communication", "Analytical Thinking & Problem Solving", "Quick Adaptability", "Team Collaboration"],
     },
   ]
 

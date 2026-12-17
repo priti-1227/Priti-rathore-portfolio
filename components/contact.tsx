@@ -1,17 +1,41 @@
-import { Card, CardContent } from "@/components/ui/card"
 "use client"
 
 import type { FormEvent } from "react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Check, Copy, LoaderCircle, Mail, MapPin, Phone } from "lucide-react"
+import { Check, Copy, LoaderCircle, Mail, MapPin, Phone, Sparkles, Undo2, X } from "lucide-react"
 import Magnetic from "@/components/magnetic"
 
 const contactEmail = "priti704607@gmail.com"
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? ""
 
+const quickDrafts = [
+  {
+    id: "hire",
+    label: "Hire",
+    subject: "SWE Opportunity at [Company Name]",
+    message:
+      "Hi Priti, your work at ISRO (SAC) and Tecblic stood out to me. We're hiring for a [Role Title] at [Company Name]—would love to schedule a quick intro chat. What's a good time for you this week?",
+  },
+  {
+    id: "referral",
+    label: "Referral",
+    subject: "Referral for [Role Title] at [Company Name]",
+    message:
+      "Hi Priti, I think your React, Node.js, and Python experience fits the [Role Title] opening at [Company Name]. Happy to put in a referral—just reply with the job link and your latest resume.",
+  },
+  {
+    id: "get-in-touch",
+    label: "Get in Touch",
+    subject: "Quick Hello — Let's Connect",
+    message:
+      "Hi Priti, really liked your portfolio—especially the monitoring work at ISRO. Would love to connect about [topic / project] whenever you have a few minutes.",
+  },
+] as const
+
+type QuickDraftId = (typeof quickDrafts)[number]["id"]
 type ContactIntent = "recruiter" | "referral"
 type Feedback = { type: "success" | "error"; message: string } | null
 
@@ -35,6 +59,21 @@ export default function Contact() {
   const [feedback, setFeedback] = useState<Feedback>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
+  const [subjectValue, setSubjectValue] = useState("")
+  const [messageValue, setMessageValue] = useState("")
+  const [activeDraft, setActiveDraft] = useState<QuickDraftId | null>(null)
+  const [undoMessage, setUndoMessage] = useState<string | null>(null)
+  const [undoActiveDraft, setUndoActiveDraft] = useState<QuickDraftId | null>(null)
+  const [draftCopyStatus, setDraftCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
+  const [draftFlash, setDraftFlash] = useState(false)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+  const draftFlashTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (draftFlashTimeout.current) clearTimeout(draftFlashTimeout.current)
+    }
+  }, [])
 
   const contactInfo = [
     {
@@ -134,9 +173,78 @@ export default function Contact() {
     }
 
     form.reset()
+    setSubjectValue("")
+    setMessageValue("")
+    setActiveDraft(null)
+    setUndoMessage(null)
+    setUndoActiveDraft(null)
     setIntent("recruiter")
     setFeedback({ type: "success", message: "Thanks — your message has been sent. I’ll be in touch soon." })
     setIsSubmitting(false)
+  }
+
+  const handleQuickDraft = (draft: (typeof quickDrafts)[number]) => {
+    setUndoMessage(messageValue)
+    setUndoActiveDraft(activeDraft)
+    setMessageValue(draft.message)
+    setActiveDraft(draft.id)
+    setDraftCopyStatus("idle")
+
+    const isPresetSubject = quickDrafts.some((quickDraft) => quickDraft.subject === subjectValue)
+    if (!subjectValue.trim() || isPresetSubject) {
+      setSubjectValue(draft.subject)
+    }
+
+    if (draftFlashTimeout.current) clearTimeout(draftFlashTimeout.current)
+    setDraftFlash(true)
+    draftFlashTimeout.current = setTimeout(() => {
+      setDraftFlash(false)
+      draftFlashTimeout.current = null
+    }, 700)
+
+    const placeholder = draft.message.match(/\[[^\]]+\]/)
+    requestAnimationFrame(() => {
+      const textarea = messageRef.current
+      if (!textarea) return
+
+      textarea.focus()
+      if (placeholder) {
+        const start = draft.message.indexOf(placeholder[0])
+        textarea.setSelectionRange(start, start + placeholder[0].length)
+      }
+    })
+  }
+
+  const handleUndoDraft = () => {
+    if (undoMessage === null) return
+
+    setMessageValue(undoMessage)
+    setActiveDraft(undoActiveDraft)
+    setUndoMessage(null)
+    setUndoActiveDraft(null)
+    setDraftCopyStatus("idle")
+  }
+
+  const handleCopyDraft = async () => {
+    if (!navigator.clipboard) {
+      setDraftCopyStatus("failed")
+      return
+    }
+
+    try {
+      await navigator.clipboard.writeText(messageValue)
+      setDraftCopyStatus("copied")
+    } catch {
+      setDraftCopyStatus("failed")
+    }
+  }
+
+  const handleClearDraft = () => {
+    setMessageValue("")
+    setActiveDraft(null)
+    setUndoMessage(null)
+    setUndoActiveDraft(null)
+    setDraftCopyStatus("idle")
   }
 
   const handleCopyEmail = async () => {
@@ -161,7 +269,10 @@ export default function Contact() {
             <div className="space-y-4 text-center max-w-2xl mx-auto">
               <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl">Get In Touch</h2>
               <p className="text-lg text-muted-foreground">
-                I&apos;d love to connect and discuss opportunities. Feel free to reach out!
+                Hiring for a Software Engineer who actually ships? Let&apos;s talk.
+              </p>
+              <p className="mx-auto max-w-2xl text-muted-foreground">
+                I&apos;m open to full-time SDE / Full Stack roles, referrals, and meaningful engineering collaborations. Send a quick note below—it goes straight to my inbox.
               </p>
             </div>
 
@@ -179,7 +290,7 @@ export default function Contact() {
                   )}
 
                   <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6" aria-busy={isSubmitting}>
-                    <fieldset className="space-y-2" disabled={isSubmitting}>
+                    {/* <fieldset className="space-y-2" disabled={isSubmitting}>
                       <legend className="text-sm font-semibold">What brings you here?</legend>
                       <div className="flex flex-wrap gap-2" role="group" aria-label="Message intent">
                         {(
@@ -203,7 +314,7 @@ export default function Contact() {
                           </button>
                         ))}
                       </div>
-                    </fieldset>
+                    </fieldset> */}
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
@@ -217,17 +328,111 @@ export default function Contact() {
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="subject" className="text-sm font-semibold">Subject</label>
-                      <Input id="subject" name="subject" placeholder="Subject of your message" required className="bg-background/50 border-border" />
+                      <Input
+                        id="subject"
+                        name="subject"
+                        placeholder="Subject of your message"
+                        required
+                        className="bg-background/50 border-border"
+                        value={subjectValue}
+                        onChange={(event) => setSubjectValue(event.target.value)}
+                      />
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="message" className="text-sm font-semibold">Message</label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        placeholder="How can I help?"
-                        className="min-h-[130px] bg-background/50 border-border sm:min-h-[150px]"
-                        required
-                      />
+                      <div
+                        className={`overflow-hidden rounded-lg border bg-background/50 transition-[border-color,box-shadow] duration-300 focus-within:border-cyan/50 focus-within:ring-2 focus-within:ring-cyan/20 ${
+                          draftFlash
+                            ? "border-cyan shadow-[0_0_18px_hsl(var(--cyan)/0.28)]"
+                            : "border-border"
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center gap-2 border-b border-border/70 px-3 py-2">
+                          <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                            <Sparkles className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
+                            Quick drafts
+                          </span>
+                          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick draft suggestions">
+                            {quickDrafts.map((draft) => (
+                              <button
+                                key={draft.id}
+                                type="button"
+                                aria-pressed={activeDraft === draft.id}
+                                disabled={isSubmitting}
+                                onClick={() => handleQuickDraft(draft)}
+                                className={`min-h-9 rounded-full border px-3 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                                  activeDraft === draft.id
+                                    ? "border-cyan/50 bg-cyan/10 text-cyan"
+                                    : "border-border text-muted-foreground hover:border-cyan/30 hover:text-foreground"
+                                }`}
+                              >
+                                {draft.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                        {activeDraft && (
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 px-3 py-2">
+                            <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
+                              Draft ready — review &amp; edit before sending
+                            </p>
+                            <div className="flex flex-wrap items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={handleUndoDraft}
+                                disabled={undoMessage === null || isSubmitting}
+                                aria-label="Undo draft insertion"
+                                className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                              >
+                                <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                Undo
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleCopyDraft}
+                                disabled={!messageValue || isSubmitting}
+                                aria-label="Copy message draft"
+                                className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                              >
+                                {draftCopyStatus === "copied" ? (
+                                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                ) : (
+                                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                                )}
+                                {draftCopyStatus === "copied" ? "Copied" : "Copy"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleClearDraft}
+                                disabled={isSubmitting}
+                                aria-label="Clear message draft"
+                                className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                              >
+                                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                Clear
+                              </button>
+                            </div>
+                            {draftCopyStatus === "failed" && (
+                              <p className="basis-full text-xs text-destructive" role="status">
+                                Copy unavailable. Please select the message text above.
+                              </p>
+                            )}
+                          </div>
+                        )}
+                        <Textarea
+                          ref={messageRef}
+                          id="message"
+                          name="message"
+                          placeholder="How can I help?"
+                          className="min-h-[130px] resize-y rounded-none border-0 bg-transparent px-3 py-3 focus-visible:ring-0 focus-visible:ring-offset-0 sm:min-h-[150px]"
+                          required
+                          value={messageValue}
+                          onChange={(event) => {
+                            setMessageValue(event.target.value)
+                            setDraftCopyStatus("idle")
+                          }}
+                        />
+                      </div>
                     </div>
                     <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
                     <Magnetic className="flex w-full">
@@ -328,7 +533,7 @@ export default function Contact() {
                         </a>
                       </Button>
                     <Button variant="outline" size="icon" className="glass hover:glass-hover rounded-lg h-10 w-10" asChild>
-                      <a href="https://linkedin.com/in/priti-rathore-987683237" target="_blank" rel="noopener noreferrer">
+                      <a href="https://www.linkedin.com/in/priti-rathore-987683237" target="_blank" rel="noopener noreferrer">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"

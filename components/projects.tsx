@@ -11,42 +11,52 @@ import {
 } from "@/components/ui/dialog"
 import { ArrowUpRight, Github, Network } from "lucide-react"
 import Link from "next/link"
-import OpenSource from "./open-source"
 
 export default function Projects() {
   const projects = [
     {
-      title: "Warehouse Management System",
+      title: "Remote Monitoring & Control Application",
+      featured: "ISRO / SAC",
       description:
-        "A comprehensive full-stack solution for managing warehouse operations. Built with React.js, Node.js, MongoDB, and integrated with real-time inventory tracking.",
-      tags: ["React.js", "Node.js", "MongoDB", "Express.js"],
-      codeLink: "https://github.com/priti-1227/warehouse-management",
-      problem: "Coordinate inventory and warehouse operations in a consistent, accessible interface.",
-      flow: ["Operations UI", "API service", "MongoDB", "Inventory update"],
+        "Built frontend interfaces and Python (Flask)/SQLite3 backend logic across frequency monitoring, remote baseband system info, data-interface, and device-tracking modules, turning hardware telemetry into clear status visualisation.",
+      summary: "Real-time hardware visibility for mission-oriented monitoring systems.",
+      tags: ["Python", "Flask", "SQLite3", "JavaScript", "jQuery", "HTML5", "CSS3"],
+      codeLink: "https://github.com/priti-1227",
+      problem: "Give operators clear, real-time visibility into hardware status and monitoring data.",
+      flow: ["Hardware telemetry", "UDP / terminal data", "Flask API", "Operator status UI"],
+    },
+    {
+      title: "i-WMS ERP",
+      featured: "Pan-India Warehouse Management System",
+      description:
+        "Developed responsive React.js frontend modules to manage inventory, stock movement, and warehouse operations across multiple locations. Reduced unnecessary re-renders to improve responsiveness on data-intensive screens and worked closely with backend developers for smooth API integration.",
+      summary: "Keeping high-volume, multi-location inventory dashboards fast and usable.",
+      tags: ["React.js", "JavaScript (ES6+)", "REST APIs"],
+      codeLink: "https://github.com/priti-1227",
+      problem: "Keep high-volume inventory workflows responsive across multiple locations.",
+      flow: ["Inventory UI", "React state", "REST API", "Warehouse operations"],
     },
     {
       title: "e-Sports Tournament Platform",
-      description: "A dynamic platform for organizing and managing e-sports tournaments. Features user registration, team management, bracket generation, and real-time score updates.",
-      tags: ["React.js", "Redux", "Node.js", "PostgreSQL"],
-      codeLink: "https://github.com/priti-1227/esports-tournament",
-      problem: "Organize tournament registration, team data, brackets, and live score updates.",
-      flow: ["Participant", "Tournament API", "PostgreSQL", "Bracket + score"],
+      featured: "Live competitive platform",
+      description:
+        "Developed core modules including team creation, tournament management, and user profiles with end-to-end REST API integration. Resolved UI, routing, and state management bugs across multiple modules to improve stability and user experience.",
+      summary: "Core player and tournament flows for a live competitive platform.",
+      tags: ["React.js", "TypeScript", "REST APIs"],
+      codeLink: "https://github.com/priti-1227",
+      problem: "Make player, team, and tournament flows reliable for active users.",
+      flow: ["Player / team UI", "React routing", "REST API", "Tournament data"],
     },
     {
-      title: "File Sharing Application",
-      description: "A secure file sharing platform with encryption support. Built with React.js frontend and Node.js backend, featuring drag-and-drop uploads and share links.",
-      tags: ["React.js", "Node.js", "Express.js", "File Upload"],
-      codeLink: "https://github.com/priti-1227/file-sharing-app",
-      problem: "Make file uploads and share links straightforward while keeping transfer flows secure.",
-      flow: ["Upload UI", "Express API", "File storage", "Secure link"],
-    },
-    {
-      title: "Internal Company Website",
-      description: "A responsive company portal with employee directory, project management, and internal communication tools. Modern design with Tailwind CSS.",
-      tags: ["React.js", "Tailwind CSS", "Node.js", "MongoDB"],
-      codeLink: "https://github.com/priti-1227/company-portal",
-      problem: "Provide a responsive internal portal for employee and project information.",
-      flow: ["Employee UI", "Node.js API", "MongoDB", "Project view"],
+      title: "File Sharing App",
+      featured: "Backend application",
+      description:
+        "Built secure backend APIs with Node.js, Express.js, and MongoDB powering file upload, storage, and download workflows in the frontend.",
+      summary: "Simple, secure backend APIs for uploading, storing, and downloading files.",
+      tags: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
+      codeLink: "https://github.com/priti-1227",
+      problem: "Provide straightforward backend workflows for uploading, storing, and downloading files.",
+      flow: ["Upload UI", "Express API", "MongoDB / storage", "Download"],
     },
   ]
 
@@ -92,7 +102,9 @@ export default function Projects() {
                       <div className="rounded-lg border border-cyan/20 bg-cyan/[0.06] p-2.5 text-cyan">
                         <Network className="h-5 w-5" />
                       </div>
-                      <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan" />
+                      <span className="max-w-[220px] text-right font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                        {project.featured}
+                      </span>
                     </div>
 
                     <div className="mt-auto">
@@ -100,7 +112,7 @@ export default function Projects() {
                         {project.title}
                       </h3>
                       <p className="mb-5 line-clamp-3 leading-relaxed text-muted-foreground">
-                        {project.description}
+                        {project.summary}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
@@ -161,18 +173,13 @@ export default function Projects() {
                     </div>
                     <Button asChild className="rounded-lg bg-cyan text-obsidian hover:bg-cyan/90">
                       <Link href={project.codeLink} target="_blank" rel="noopener noreferrer">
-                        <Github className="mr-2 h-4 w-4" /> View source
+                        <Github className="mr-2 h-4 w-4" /> View GitHub
                       </Link>
                     </Button>
                   </div>
                 </DialogContent>
               </Dialog>
             ))}
-          </div>
-
-          {/* Include Open Source section directly under Projects */}
-          <div>
-            <OpenSource />
           </div>
         </div>
       </div>

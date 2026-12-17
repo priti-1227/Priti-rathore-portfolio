@@ -11,7 +11,7 @@ Full-stack developer passionate about building scalable web applications. Specia
 - **Phone**: +91 7046073566
 - **Location**: Ahmedabad, Gujarat
 - **GitHub**: [github.com/priti-1227](https://github.com/priti-1227)
-- **LinkedIn**: [linkedin.com/in/priti-rathore-987683237](https://linkedin.com/in/priti-rathore-987683237)
+- **LinkedIn**: [linkedin.com/in/priti-rathore-987683237](https://www.linkedin.com/in/priti-rathore-987683237)
 
 ## ✨ Features
 

@@ -14,17 +14,20 @@ const fontSans = FontSans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://priti-rathore.dev"),
-  title: "Priti Rathore | Software Engineer & Agentic AI Engineer",
+  title: "Priti Rathore | Full Stack Software Engineer",
   description:
-    "Portfolio of Priti Rathore, a software engineer and Graduate Apprentice at ISRO, specializing in React.js, Node.js, MongoDB, and modern full-stack systems.",
+    "Portfolio of Priti Rathore, a Full Stack Software Engineer and Graduate Apprentice at ISRO's Space Applications Centre, working across React, TypeScript, Node.js, Python, and Flask.",
   keywords: [
     "Priti Rathore",
     "Software Engineer",
-    "Agentic AI Engineer",
     "Full Stack Developer",
     "React.js",
+    "TypeScript",
     "Node.js",
     "JavaScript",
+    "Python",
+    "Flask",
+    "SQLite",
     "MongoDB",
     "PostgreSQL",
     "ISRO",
@@ -34,7 +37,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/svg+xml" },
     ],
     apple: [{ url: "/apple-touch-icon.png" }],
   },
@@ -42,9 +44,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://priti-rathore.dev",
-    title: "Priti Rathore | Software Engineer & Agentic AI Engineer",
+    title: "Priti Rathore | Full Stack Software Engineer",
     description:
-      "Portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO. Specializing in React.js, Node.js, MongoDB, and modern web technologies.",
+      "Portfolio of Priti Rathore, a Full Stack Software Engineer and Graduate Apprentice at ISRO's Space Applications Centre.",
     siteName: "Priti Rathore Portfolio",
     images: [
       {
@@ -57,17 +59,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Priti Rathore | Software Engineer & Agentic AI Engineer",
+    title: "Priti Rathore | Full Stack Software Engineer",
     description:
-      "Portfolio of Priti Rathore, a full-stack developer and Graduate Apprentice at ISRO. Specializing in React.js, Node.js, MongoDB, and modern web technologies.",
-    creator: "@maskeynihal",
+      "Portfolio of Priti Rathore, a Full Stack Software Engineer and Graduate Apprentice at ISRO's Space Applications Centre.",
     images: ["/favicon.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
-  generator: "v0.dev",
 }
 
 export default function RootLayout({

@@ -4,24 +4,28 @@ import { Badge } from "@/components/ui/badge"
 export default function SkillsContent() {
   const skillCategories = [
     {
+      category: "Languages",
+      skills: ["JavaScript (ES6+)", "TypeScript", "Python", "C", "HTML5", "CSS3", "SQL"],
+    },
+    {
       category: "Frontend",
-      skills: ["JavaScript", "TypeScript", "React.js", "HTML/CSS", "Tailwind CSS"],
+      skills: ["React.js", "Redux", "Hooks", "Tailwind CSS", "Chakra UI", "Material-UI", "jQuery", "Responsive Web Design", "Cross-Browser Compatibility"],
     },
     {
       category: "Backend",
-      skills: ["Node.js", "PHP", "Laravel", "Express.js", "RESTful APIs"],
+      skills: ["Node.js", "Express.js", "Flask", "RESTful API Design", "API Integration", "Authentication", "JSON"],
     },
     {
-      category: "Database",
-      skills: ["MySQL", "PostgreSQL", "DynamoDB", "MongoDB", "Redis"],
+      category: "Databases",
+      skills: ["MongoDB", "PostgreSQL", "SQLite3"],
     },
     {
-      category: "Cloud & DevOps",
-      skills: ["AWS", "GitHub Actions", "Travis-CI", "Docker", "CI/CD"],
+      category: "Practices",
+      skills: ["MERN Stack Development", "SDLC", "Agile", "Debugging", "Cross-Functional Collaboration"],
     },
     {
-      category: "Tools & Methodologies",
-      skills: ["Git", "Agile", "Scrum", "JIRA", "Figma"],
+      category: "Tools",
+      skills: ["Git", "GitHub", "VS Code", "Vercel", "Postman", "npm", "Swagger"],
     },
   ]
 

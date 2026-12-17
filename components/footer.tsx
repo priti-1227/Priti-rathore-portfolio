@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="space-y-3">
             <h3 className="text-lg font-semibold text-foreground">Priti Rathore</h3>
             <p className="text-sm text-muted-foreground max-w-md">
-              Software Engineer | Graduate Apprentice at ISRO | Building reliable systems and modern web applications
+              Full Stack Software Engineer | Graduate Apprentice at ISRO (SAC) | Building reliable software
             </p>
           </div>
           
@@ -17,7 +17,7 @@ export default function Footer() {
               GitHub
             </a>
             <span className="text-muted-foreground">•</span>
-            <a href="https://linkedin.com/in/priti-rathore-987683237" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+            <a href="https://www.linkedin.com/in/priti-rathore-987683237" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors text-sm">
               LinkedIn
             </a>
             <span className="text-muted-foreground">•</span>

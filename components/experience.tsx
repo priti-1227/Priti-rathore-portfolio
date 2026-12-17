@@ -6,24 +6,35 @@ export default function Experience() {
   const experiences = [
     {
       title: "Graduate Apprentice",
-      company: "ISRO Space Applications Centre",
-      period: "March 2026 - Present",
-      location: "Ahmedabad, Gujarat",
-      description: "Contributing to space technology initiatives while building hands-on experience in an applied engineering environment.",
+      company: "Indian Space Research Organisation (ISRO), Space Applications Centre (SAC)",
+      period: "Mar 2026 - Present",
+      location: "Ahmedabad, India",
+      bullets: [
+        "Built and improved core modules—frequency monitoring, remote baseband system info, data interface, and network/device tracking—for a Remote Monitoring & Control Application using Python (Flask), HTML/CSS/JS, jQuery, and SQLite3.",
+        "Turned UDP and terminal-based hardware data into clear, real-time status visibility for operators.",
+        "Resolved frontend UI issues and strengthened backend APIs, database functionality, and overall application stability through debugging and code improvements.",
+      ],
     },
     {
       title: "Jr Software Engineer",
-      company: "Tecblic",
-      period: "July 2025 - Sep 2025",
-      location: "Remote",
-      description: "Built and maintained full-stack web applications with React.js, Node.js, and MongoDB across multiple project releases.",
+      company: "Tecblic Private Limited",
+      period: "Jul 2025 - Sep 2025",
+      location: "Ahmedabad, India",
+      bullets: [
+        "Built and enhanced scalable React.js web application modules with responsive UI and seamless API integration.",
+        "Troubleshot and optimised production modules by resolving bugs and performance issues, contributing to stable releases.",
+      ],
     },
     {
       title: "Software Engineer Intern",
-      company: "Tecblic",
-      period: "Sep 2023 - June 2025",
-      location: "Remote",
-      description: "Worked across React.js frontend, Node.js/Express backend, and MongoDB/PostgreSQL data design.",
+      company: "Tecblic Private Limited",
+      period: "Sep 2023 - Jun 2025",
+      location: "Ahmedabad, India",
+      bullets: [
+        "Built and published a reusable React component library (Hooks + Redux) adopted across multiple ERP modules—cutting duplicate frontend code and standardising UI patterns team-wide.",
+        "Delivered core modules—team creation, tournament workflows, and user profiles—for a live e-Sports Tournament Platform (React.js, TypeScript), integrating REST APIs end-to-end and fixing structural/loading bugs across 3–4 modules post-launch to improve reliability for active users.",
+        "Collaborated cross-functionally via Git/GitHub in Agile sprints, participating in code reviews and sprint planning.",
+      ],
     },
   ]
 
@@ -47,7 +58,7 @@ export default function Experience() {
                       <h3 className="text-xl font-bold text-foreground sm:text-2xl">{experience.title}</h3>
                       <p className="text-primary font-semibold mt-1">{experience.company}</p>
                     </div>
-                    <Badge className="w-fit bg-primary/20 text-primary hover:bg-primary/30 border-0 font-medium">
+                    <Badge className="w-fit bg-primary/20 text-primary hover:bg-primary/30 border-0 font-medium text-nowrap">
                       {experience.period}
                     </Badge>
                   </div>
@@ -57,9 +68,14 @@ export default function Experience() {
                     <span className="text-sm">{experience.location}</span>
                   </div>
                   
-                  <p className="leading-relaxed text-muted-foreground">
-                    {experience.description}
-                  </p>
+                  <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {experience.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             ))}

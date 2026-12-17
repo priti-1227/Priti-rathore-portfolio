@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 import ParticlePortrait from "./particle-portrait"
 import Magnetic from "@/components/magnetic"
@@ -30,7 +30,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-12 sm:py-16 md:py-20"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-10 sm:py-14 md:py-18"
     >
       <div className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
 
@@ -44,7 +44,7 @@ export default function Hero() {
             >
               <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_14px_hsl(var(--cyan))]" />
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                Open to 2027 opportunities
+                Open to SWE Roles · Ahmedabad / Open to Relocate
               </span>
             </div>
 
@@ -53,10 +53,11 @@ export default function Hero() {
             </h1>
 
             <div className="space-y-3">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan">
-                {content.eyebrow}
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.20em] text-cyan">
+                 {/* {content.eyebrow} */}
+                Graduate Apprentice @ ISRO (SAC) · Software Engineer 
               </p>
-              <p className="max-w-2xl text-lg leading-relaxed text-foreground sm:text-xl md:text-2xl">
+              <p className="max-w-2xl text-lg leading-relaxed text-foreground sm:text-md md:text-xl">
                 {content.summary}
               </p>
               <p className="text-sm text-muted-foreground">
@@ -99,19 +100,7 @@ export default function Hero() {
                   size="lg"
                   className="rounded-lg bg-cyan text-obsidian hover:bg-cyan/90"
                 >
-                  <Link href="#projects">View selected work</Link>
-                </Button>
-              </Magnetic>
-              <Magnetic>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="rounded-lg glass border-cyan/25 hover:border-cyan/50"
-                >
-                  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-                    <Download className="mr-2 h-4 w-4" /> Resume
-                  </a>
+                  <Link href="#projects">View my work</Link>
                 </Button>
               </Magnetic>
               <div className="flex gap-2">
@@ -123,7 +112,7 @@ export default function Hero() {
                 </Button>
                 <Button variant="outline" size="icon" className="glass h-11 w-11 rounded-lg" asChild>
                   <Link
-                    href="https://linkedin.com/in/priti-rathore-987683237"
+                    href="https://www.linkedin.com/in/priti-rathore-987683237"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
