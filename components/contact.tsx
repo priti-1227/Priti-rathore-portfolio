@@ -10,6 +10,8 @@ import Magnetic from "@/components/magnetic"
 
 const contactEmail = "priti704607@gmail.com"
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? ""
+const accessKeyPlaceholder = "your_web3forms_access_key_here"
+const isAccessKeyConfigured = accessKey !== "" && accessKey !== accessKeyPlaceholder
 
 const quickDrafts = [
   {
@@ -38,6 +40,7 @@ const quickDrafts = [
 type QuickDraftId = (typeof quickDrafts)[number]["id"]
 type ContactIntent = "recruiter" | "referral"
 type Feedback = { type: "success" | "error"; message: string } | null
+type SubmissionStatus = "idle" | "sending" | "success" | "error"
 
 interface Web3FormsResult {
   success: boolean
@@ -57,7 +60,7 @@ function isWeb3FormsResult(value: unknown): value is Web3FormsResult {
 export default function Contact() {
   const [intent, setIntent] = useState<ContactIntent>("recruiter")
   const [feedback, setFeedback] = useState<Feedback>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submissionStatus, setSubmissionStatus] = useState<SubmissionStatus>("idle")
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
   const [subjectValue, setSubjectValue] = useState("")
   const [messageValue, setMessageValue] = useState("")
@@ -68,6 +71,7 @@ export default function Contact() {
   const [draftFlash, setDraftFlash] = useState(false)
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const draftFlashTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const isSubmitting = submissionStatus === "sending"
 
   useEffect(() => {
     return () => {
@@ -99,7 +103,8 @@ export default function Contact() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (!accessKey) {
+    if (!isAccessKeyConfigured) {
+      setSubmissionStatus("error")
       setFeedback({
         type: "error",
         message: "The online form is not configured yet. Please email me directly at priti704607@gmail.com.",
@@ -115,12 +120,13 @@ export default function Contact() {
     const message = String(formData.get("message") ?? "").trim()
 
     if (!name || !email || !subject || !message) {
+      setSubmissionStatus("error")
       setFeedback({ type: "error", message: "Please complete each field before sending." })
       return
     }
 
     const intentLabel = intent === "recruiter" ? "Recruiter outreach" : "Referral"
-    setIsSubmitting(true)
+    setSubmissionStatus("sending")
     setFeedback(null)
 
     let response: Response
@@ -133,20 +139,19 @@ export default function Contact() {
         },
         body: JSON.stringify({
           access_key: accessKey,
+          from_name: "Portfolio Contact Form",
           name,
-          from_name: name,
           email,
-          subject: `[${intentLabel}] ${subject}`,
+          subject,
           message: `Intent: ${intentLabel}\n\n${message}`,
-          botcheck: "",
         }),
       })
     } catch {
+      setSubmissionStatus("error")
       setFeedback({
         type: "error",
         message: "Unable to reach the email service. Please try again or email me directly.",
       })
-      setIsSubmitting(false)
       return
     }
 
@@ -154,21 +159,21 @@ export default function Contact() {
     try {
       result = await response.json()
     } catch {
+      setSubmissionStatus("error")
       setFeedback({
         type: "error",
         message: "The email service returned an unreadable response. Please email me directly.",
       })
-      setIsSubmitting(false)
       return
     }
 
     if (!response.ok || !isWeb3FormsResult(result) || !result.success) {
+      setSubmissionStatus("error")
       const message =
         isWeb3FormsResult(result) && result.message
           ? result.message
           : "Your message could not be sent. Please try again or email me directly."
       setFeedback({ type: "error", message })
-      setIsSubmitting(false)
       return
     }
 
@@ -179,8 +184,8 @@ export default function Contact() {
     setUndoMessage(null)
     setUndoActiveDraft(null)
     setIntent("recruiter")
+    setSubmissionStatus("success")
     setFeedback({ type: "success", message: "Thanks — your message has been sent. I’ll be in touch soon." })
-    setIsSubmitting(false)
   }
 
   const handleQuickDraft = (draft: (typeof quickDrafts)[number]) => {
@@ -279,7 +284,7 @@ export default function Contact() {
             <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3 lg:gap-8">
               <div className="lg:col-span-2">
                 <div className="glass-hover rounded-2xl p-5 sm:p-6 md:p-8">
-                  {!accessKey && (
+                  {!isAccessKeyConfigured && (
                     <p className="mb-5 rounded-lg border border-violet/25 bg-violet/[0.08] p-3 text-sm text-muted-foreground" role="status">
                       Online form setup is pending. You can email me directly at{" "}
                       <a className="font-medium text-cyan underline underline-offset-4" href={`mailto:${contactEmail}`}>
@@ -438,7 +443,7 @@ export default function Contact() {
                     <Magnetic className="flex w-full">
                       <Button
                         type="submit"
-                        disabled={!accessKey || isSubmitting}
+                        disabled={!isAccessKeyConfigured || isSubmitting}
                         className="w-full rounded-lg bg-gradient-to-r from-primary to-accent font-semibold text-white hover:shadow-lg hover:shadow-primary/30"
                       >
                         {isSubmitting ? (

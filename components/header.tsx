@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
 
 import { ModeToggle } from "./mode-toggle"
 import Magnetic from "@/components/magnetic"
@@ -99,12 +100,16 @@ export default function Header() {
         <div className="flex h-[60px] items-center justify-between gap-2 sm:h-16 sm:gap-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link href="/" aria-label="Priti Rathore home" className="shrink-0">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-cyan to-violet text-sm font-bold text-white shadow-[0_0_24px_-10px_hsl(var(--cyan))] sm:h-10 sm:w-10 sm:text-base">
-                PR
-              </span>
+              <Image
+                src="/priti_logo.png"
+                alt="Priti Rathore logo"
+                width={100}
+                height={100}
+                priority
+                className="h-11 w-15 rounded-lg object-cover sm:h-14 sm:w-16"
+              />
             </Link>
-            <span className="hidden text-sm font-semibold sm:inline">Priti</span>
-            <span className="flex min-w-0 items-center gap-1.5 rounded-full border border-cyan/20 bg-cyan/[0.06] px-2 py-1 text-cyan sm:gap-2 sm:px-3">
+            {/* <span className="flex min-w-0 items-center gap-1.5 rounded-full border border-cyan/20 bg-cyan/[0.06] px-2 py-1 text-cyan sm:gap-2 sm:px-3">
               <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-cyan shadow-[0_0_10px_hsl(var(--cyan))]" />
               <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] min-[380px]:inline sm:text-[11px]">
                 Open to Opportunities
@@ -112,7 +117,7 @@ export default function Header() {
               <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.1em] min-[380px]:hidden">
                 Open 2027
               </span>
-            </span>
+            </span> */}
           </div>
 
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">
