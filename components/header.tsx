@@ -7,7 +7,6 @@ import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 
-import { ModeToggle } from "./mode-toggle"
 import Magnetic from "@/components/magnetic"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -159,7 +158,6 @@ export default function Header() {
                 Get in Touch
               </Link>
             </Magnetic>
-            <ModeToggle />
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-1 xl:hidden">
@@ -223,10 +221,6 @@ export default function Header() {
                     </Link>
                   )
                 })}
-              </div>
-              <div className="mt-2 flex items-center justify-between border-t border-border/70 px-3 pt-3">
-                <span className="text-xs text-muted-foreground">Appearance</span>
-                <ModeToggle />
               </div>
             </motion.nav>
           )}

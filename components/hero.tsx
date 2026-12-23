@@ -30,13 +30,13 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-10 sm:py-14 md:py-18"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-x-clip py-10 sm:py-12 lg:py-14"
     >
       <div className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
 
-      <div className="container relative z-10 mx-auto px-4 md:px-6">
-        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-          <div className="max-w-3xl space-y-5 sm:space-y-6">
+      <div className="container relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10 xl:gap-14">
+          <div className="max-w-3xl space-y-5 sm:space-y-5 lg:translate-x-3 xl:translate-x-5">
             <div
               className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5"
               role="status"

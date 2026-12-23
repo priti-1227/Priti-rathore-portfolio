@@ -61,23 +61,23 @@ export default function Projects() {
   ]
 
   return (
-    <section id="projects" className="relative py-12 sm:py-16 lg:py-20">
+    <section id="projects" className="relative py-10 sm:py-12 lg:py-14">
       <div className="container px-4 md:px-6 mx-auto">
-        <div className="space-y-10 md:space-y-12">
-          <div className="mx-auto max-w-2xl space-y-4 text-center">
+        <div className="space-y-6 md:space-y-8">
+          <div className="mx-auto max-w-2xl space-y-2 text-center">
             <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl">Featured Projects</h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base text-muted-foreground sm:text-lg">
               Showcasing my experience with full-stack development and modern web technologies
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
             {projects.map((project, index) => (
               <Dialog key={project.title}>
                 <DialogTrigger asChild>
                   <button
                     type="button"
-                    className={`glass-hover group flex min-h-[220px] flex-col text-left sm:min-h-[250px] ${
+                    className={`glass-hover group flex min-h-[190px] flex-col text-left sm:min-h-[210px] ${
                       index === 0
                         ? "lg:col-span-7"
                         : index === 1
@@ -85,7 +85,7 @@ export default function Projects() {
                           : index === 2
                             ? "lg:col-span-5"
                             : "lg:col-span-7"
-                    } spotlight-card rounded-2xl p-5 sm:p-6 md:p-7`}
+                    } spotlight-card rounded-2xl p-4 sm:p-5`}
                     aria-label={`View details for ${project.title}`}
                     onPointerMove={(event) => {
                       if (event.pointerType === "touch") return
@@ -98,8 +98,8 @@ export default function Projects() {
                       event.currentTarget.style.setProperty("--spotlight-y", "50%")
                     }}
                   >
-                    <div className="mb-8 flex items-start justify-between gap-4">
-                      <div className="rounded-lg border border-cyan/20 bg-cyan/[0.06] p-2.5 text-cyan">
+                    <div className="mb-4 flex items-start justify-between gap-4">
+                      <div className="rounded-lg border border-cyan/20 bg-cyan/[0.06] p-2 text-cyan">
                         <Network className="h-5 w-5" />
                       </div>
                       <span className="max-w-[220px] text-right font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
@@ -108,10 +108,10 @@ export default function Projects() {
                     </div>
 
                     <div className="mt-auto">
-                      <h3 className="mb-3 text-xl font-bold tracking-tight text-foreground group-hover:text-cyan sm:text-2xl">
+                      <h3 className="mb-2 text-xl font-bold tracking-tight text-foreground group-hover:text-cyan sm:text-xl">
                         {project.title}
                       </h3>
-                      <p className="mb-5 line-clamp-3 leading-relaxed text-muted-foreground">
+                      <p className="mb-3 line-clamp-2 leading-relaxed text-sm text-muted-foreground sm:text-base">
                         {project.summary}
                       </p>
                       <div className="flex flex-wrap gap-2">

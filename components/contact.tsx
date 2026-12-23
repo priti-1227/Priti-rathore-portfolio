@@ -268,24 +268,24 @@ export default function Contact() {
 
   return (
     <div className="w-full bg-gradient-to-b from-muted/20 to-background">
-      <section id="contact" className="py-12 sm:py-16 lg:py-20">
+      <section id="contact" className="py-8 sm:py-10 lg:py-10">
         <div className="container px-4 md:px-6 mx-auto">
-          <div className="space-y-10 md:space-y-12">
-            <div className="space-y-4 text-center max-w-2xl mx-auto">
-              <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl">Get In Touch</h2>
-              <p className="text-lg text-muted-foreground">
+          <div className="space-y-4">
+            <div className="space-y-1.5 text-center max-w-2xl mx-auto">
+              <h2 className="text-3xl font-bold sm:text-4xl lg:text-4xl">Get In Touch</h2>
+              <p className="text-base text-muted-foreground sm:text-lg">
                 Hiring for a Software Engineer who actually ships? Let&apos;s talk.
               </p>
-              <p className="mx-auto max-w-2xl text-muted-foreground">
+              <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
                 I&apos;m open to full-time SDE / Full Stack roles, referrals, and meaningful engineering collaborations. Send a quick note below—it goes straight to my inbox.
               </p>
             </div>
 
-            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3 lg:gap-8">
-              <div className="lg:col-span-2">
-                <div className="glass-hover rounded-2xl p-5 sm:p-6 md:p-8">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(230px,0.78fr)] lg:gap-5">
+              <div>
+                <div className="glass-hover rounded-2xl p-4 sm:p-5">
                   {!isAccessKeyConfigured && (
-                    <p className="mb-5 rounded-lg border border-violet/25 bg-violet/[0.08] p-3 text-sm text-muted-foreground" role="status">
+                    <p className="mb-3 rounded-lg border border-violet/25 bg-violet/[0.08] px-3 py-2 text-xs text-muted-foreground" role="status">
                       Online form setup is pending. You can email me directly at{" "}
                       <a className="font-medium text-cyan underline underline-offset-4" href={`mailto:${contactEmail}`}>
                         {contactEmail}
@@ -294,7 +294,7 @@ export default function Contact() {
                     </p>
                   )}
 
-                  <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6" aria-busy={isSubmitting}>
+                  <form onSubmit={handleSubmit} className="space-y-3" aria-busy={isSubmitting}>
                     {/* <fieldset className="space-y-2" disabled={isSubmitting}>
                       <legend className="text-sm font-semibold">What brings you here?</legend>
                       <div className="flex flex-wrap gap-2" role="group" aria-label="Message intent">
@@ -321,30 +321,30 @@ export default function Contact() {
                       </div>
                     </fieldset> */}
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <label htmlFor="name" className="text-sm font-semibold">Name</label>
-                        <Input id="name" name="name" autoComplete="name" placeholder="Your name" required className="bg-background/50 border-border" />
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="space-y-1">
+                        <label htmlFor="name" className="text-xs font-semibold sm:text-sm">Name</label>
+                        <Input id="name" name="name" autoComplete="name" placeholder="Your name" required className="h-9 bg-background/50 border-border" />
                       </div>
-                      <div className="space-y-2">
-                        <label htmlFor="email" className="text-sm font-semibold">Email</label>
-                        <Input id="email" name="email" type="email" autoComplete="email" placeholder="Your email" required className="bg-background/50 border-border" />
+                      <div className="space-y-1">
+                        <label htmlFor="email" className="text-xs font-semibold sm:text-sm">Email</label>
+                        <Input id="email" name="email" type="email" autoComplete="email" placeholder="Your email" required className="h-9 bg-background/50 border-border" />
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <label htmlFor="subject" className="text-sm font-semibold">Subject</label>
+                    <div className="space-y-1">
+                      <label htmlFor="subject" className="text-xs font-semibold sm:text-sm">Subject</label>
                       <Input
                         id="subject"
                         name="subject"
                         placeholder="Subject of your message"
                         required
-                        className="bg-background/50 border-border"
+                        className="h-9 bg-background/50 border-border"
                         value={subjectValue}
                         onChange={(event) => setSubjectValue(event.target.value)}
                       />
                     </div>
-                    <div className="space-y-2">
-                      <label htmlFor="message" className="text-sm font-semibold">Message</label>
+                    <div className="space-y-1">
+                      <label htmlFor="message" className="text-xs font-semibold sm:text-sm">Message</label>
                       <div
                         className={`overflow-hidden rounded-lg border bg-background/50 transition-[border-color,box-shadow] duration-300 focus-within:border-cyan/50 focus-within:ring-2 focus-within:ring-cyan/20 ${
                           draftFlash
@@ -352,12 +352,12 @@ export default function Contact() {
                             : "border-border"
                         }`}
                       >
-                        <div className="flex flex-wrap items-center gap-2 border-b border-border/70 px-3 py-2">
+                        <div className="flex flex-wrap items-center gap-1.5 border-b border-border/70 px-2 py-1.5">
                           <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                             <Sparkles className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
                             Quick drafts
                           </span>
-                          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick draft suggestions">
+                          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick draft suggestions">
                             {quickDrafts.map((draft) => (
                               <button
                                 key={draft.id}
@@ -365,7 +365,7 @@ export default function Contact() {
                                 aria-pressed={activeDraft === draft.id}
                                 disabled={isSubmitting}
                                 onClick={() => handleQuickDraft(draft)}
-                                className={`min-h-9 rounded-full border px-3 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                                className={`min-h-8 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                                   activeDraft === draft.id
                                     ? "border-cyan/50 bg-cyan/10 text-cyan"
                                     : "border-border text-muted-foreground hover:border-cyan/30 hover:text-foreground"
@@ -429,7 +429,7 @@ export default function Contact() {
                           id="message"
                           name="message"
                           placeholder="How can I help?"
-                          className="min-h-[130px] resize-y rounded-none border-0 bg-transparent px-3 py-3 focus-visible:ring-0 focus-visible:ring-offset-0 sm:min-h-[150px]"
+                          className="min-h-[96px] resize-y rounded-none border-0 bg-transparent px-3 py-2 focus-visible:ring-0 focus-visible:ring-offset-0 sm:min-h-[112px]"
                           required
                           value={messageValue}
                           onChange={(event) => {
@@ -474,27 +474,29 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="space-y-4 sm:space-y-5 lg:space-y-6">
+              <div className="space-y-2.5">
                 {contactInfo.map((info, index) => (
-                  <div key={index} className="glass-hover rounded-xl p-6 flex items-start gap-4">
-                    <div className="bg-primary/20 p-3 rounded-lg mt-0.5 text-primary">{info.icon}</div>
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-foreground">{info.title}</h3>
+                  <div key={index} className="glass-hover flex items-center gap-3 rounded-xl px-3 py-2.5">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary [&_svg]:h-4 [&_svg]:w-4">
+                      {info.icon}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-sm font-semibold text-foreground">{info.title}</h3>
                       {info.link ? (
                         <a
                           href={info.link}
-                          className="text-muted-foreground hover:text-primary transition-colors text-sm mt-1 inline-block"
+                          className="mt-0.5 block truncate text-xs text-muted-foreground transition-colors hover:text-primary"
                           target={info.title === "Location" ? "_blank" : undefined}
                           rel={info.title === "Location" ? "noopener noreferrer" : undefined}
                         >
                           {info.value}
                         </a>
                       ) : (
-                        <p className="text-muted-foreground text-sm mt-1">{info.value}</p>
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">{info.value}</p>
                       )}
                       {info.title === "Email" && (
-                        <div className="mt-3">
-                          <Button type="button" variant="outline" size="sm" onClick={handleCopyEmail}>
+                        <div className="mt-1.5">
+                          <Button type="button" variant="outline" size="sm" className="h-7 px-2.5 text-xs" onClick={handleCopyEmail}>
                             {copyStatus === "copied" ? (
                               <Check className="mr-2 h-4 w-4" />
                             ) : (
@@ -513,11 +515,11 @@ export default function Contact() {
                   </div>
                 ))}
 
-                <div className="glass-hover rounded-xl p-6">
-                  <h3 className="font-semibold text-foreground mb-3">Connect with me</h3>
-                  <p className="text-sm text-muted-foreground mb-4">Find me on these platforms</p>
-                  <div className="flex gap-3">
-                    <Button variant="outline" size="icon" className="glass hover:glass-hover rounded-lg h-10 w-10" asChild>
+                <div className="glass-hover rounded-xl px-3 py-2.5">
+                  <h3 className="mb-1 text-sm font-semibold text-foreground">Connect with me</h3>
+                  <p className="mb-2 text-xs text-muted-foreground">Find me on these platforms</p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="icon" className="glass hover:glass-hover h-9 w-9 rounded-lg" asChild>
                       <a href="https://github.com/priti-1227" target="_blank" rel="noopener noreferrer">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -537,7 +539,7 @@ export default function Contact() {
                           <span className="sr-only">GitHub</span>
                         </a>
                       </Button>
-                    <Button variant="outline" size="icon" className="glass hover:glass-hover rounded-lg h-10 w-10" asChild>
+                    <Button variant="outline" size="icon" className="glass hover:glass-hover h-9 w-9 rounded-lg" asChild>
                       <a href="https://www.linkedin.com/in/priti-rathore-987683237" target="_blank" rel="noopener noreferrer">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -558,7 +560,7 @@ export default function Contact() {
                           <span className="sr-only">LinkedIn</span>
                         </a>
                       </Button>
-                    <Button variant="outline" size="icon" className="glass hover:glass-hover rounded-lg h-10 w-10" asChild>
+                    <Button variant="outline" size="icon" className="glass hover:glass-hover h-9 w-9 rounded-lg" asChild>
                       <a href="mailto:priti704607@gmail.com">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"

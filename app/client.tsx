@@ -7,6 +7,7 @@ import Footer from "@/components/footer"
 import AnimatedBackground from "@/components/animated-background"
 import NoScriptStyles from "@/components/noscript-styles"
 import ScrollProgress from "@/components/scroll-progress"
+import ScrollReveal from "@/components/scroll-reveal"
 
 export default function ClientLayout({
   children,
@@ -14,7 +15,13 @@ export default function ClientLayout({
   children: React.ReactNode
 }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="dark"
+      forcedTheme="dark"
+      enableSystem={false}
+      disableTransitionOnChange
+    >
       <NoScriptStyles />
       <ScrollProgress />
       <div className="relative flex min-h-screen flex-col overflow-hidden">
@@ -26,7 +33,9 @@ export default function ClientLayout({
         <AnimatedBackground />
         <Header />
         <main id="main-content" className="flex-1 relative z-10" tabIndex={-1}>{children}</main>
-        <Footer />
+        <ScrollReveal>
+          <Footer />
+        </ScrollReveal>
       </div>
     </ThemeProvider>
   )
